@@ -1,6 +1,6 @@
-import 'package:tester/data/datasources/local/i_user_local_datasource.dart';
-import 'package:tester/domain/entities/user.dart' show User;
-import 'package:tester/domain/repositories/i_user_repository.dart';
+import '../../../data/datasources/local/i_user_local_datasource.dart';
+import '../../../domain/entities/user.dart' show User;
+import '../../../domain/repositories/i_user_repository.dart';
 
 class UserRepository implements IUserRepository {
   final IUserLocalDataSource _userLocalDataSource;

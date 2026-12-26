@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:loggy/loggy.dart';
-import 'package:tester/domain/entities/user.dart';
-import 'package:tester/ui/controllers/transaction_controller.dart';
-import 'package:tester/ui/controllers/user_controller.dart';
-import 'package:tester/ui/widgets/category_card.dart';
-import 'package:tester/ui/widgets/u_budget_page_widgets/budget_card.dart';
-import 'package:tester/ui/widgets/u_budget_page_widgets/income_card.dart';
+import '../../../domain/entities/user.dart';
+import '../../../ui/controllers/transaction_controller.dart';
+import '../../../ui/controllers/user_controller.dart';
+import '../../../ui/widgets/category_card.dart';
+import '../../../ui/widgets/u_budget_page_widgets/budget_card.dart';
+import '../../../ui/widgets/u_budget_page_widgets/income_card.dart';
 
 import '../../domain/entities/category_info.dart';
 import '../widgets/u_budget_page_widgets/create_category_card.dart';

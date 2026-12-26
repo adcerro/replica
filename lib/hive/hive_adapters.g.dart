@@ -13,16 +13,32 @@ class UserAdapter extends TypeAdapter<User> {
   @override
   User read(BinaryReader reader) {
     final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
+    dynamic field0, field1, field2, field3, field4, field5;
+    for (var i = 0; i < numOfFields; i++) {
+      switch (reader.readByte()) {
+        case 0:
+          field0 = reader.read();
+        case 1:
+          field1 = reader.read();
+        case 2:
+          field2 = reader.read();
+        case 3:
+          field3 = reader.read();
+        case 4:
+          field4 = reader.read();
+        case 5:
+          field5 = reader.read();
+        default:
+          reader.read();
+      }
+    }
     return User(
-      name: fields[0] as String?,
-      email: fields[1] as String,
-      password: fields[2] as String,
-      income: (fields[3] as num).toDouble(),
-      budget: (fields[4] as num).toDouble(),
-    )..categories = (fields[5] as Map).cast<String, CategoryInfo>();
+      name: field0 as String?,
+      email: field1 as String,
+      password: field2 as String,
+      income: (field3 as num).toDouble(),
+      budget: (field4 as num).toDouble(),
+    )..categories = (field5 as Map).cast<String, CategoryInfo>();
   }
 
   @override
@@ -61,15 +77,29 @@ class TransactionAdapter extends TypeAdapter<Transaction> {
   @override
   Transaction read(BinaryReader reader) {
     final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
+    dynamic field0, field1, field2, field3, field4;
+    for (var i = 0; i < numOfFields; i++) {
+      switch (reader.readByte()) {
+        case 0:
+          field0 = reader.read();
+        case 1:
+          field1 = reader.read();
+        case 2:
+          field2 = reader.read();
+        case 3:
+          field3 = reader.read();
+        case 4:
+          field4 = reader.read();
+        default:
+          reader.read();
+      }
+    }
     return Transaction(
-      userEmail: fields[1] as String,
-      value: (fields[3] as num).toDouble(),
-      category: fields[4] == null ? '' : fields[4] as String,
-      label: fields[2] == null ? '' : fields[2] as String,
-      dateTime: fields[0] as DateTime,
+      userEmail: field1 as String,
+      value: (field3 as num).toDouble(),
+      category: field4 == null ? '' : field4 as String,
+      label: field2 == null ? '' : field2 as String,
+      dateTime: field0 as DateTime,
     );
   }
 
@@ -107,13 +137,23 @@ class CategoryInfoAdapter extends TypeAdapter<CategoryInfo> {
   @override
   CategoryInfo read(BinaryReader reader) {
     final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
+    dynamic field0, field1, field2;
+    for (var i = 0; i < numOfFields; i++) {
+      switch (reader.readByte()) {
+        case 0:
+          field0 = reader.read();
+        case 1:
+          field1 = reader.read();
+        case 2:
+          field2 = reader.read();
+        default:
+          reader.read();
+      }
+    }
     return CategoryInfo(
-      color: (fields[0] as num).toInt(),
-      icon: fields[1] as String,
-      budget: (fields[2] as num).toDouble(),
+      color: (field0 as num).toInt(),
+      icon: field1 as String,
+      budget: (field2 as num).toDouble(),
     );
   }
 

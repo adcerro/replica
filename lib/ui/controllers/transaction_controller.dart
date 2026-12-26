@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:loggy/loggy.dart';
-import 'package:tester/domain/entities/transaction.dart';
-import 'package:tester/domain/repositories/i_transaction_repository.dart';
+import '../../../domain/entities/transaction.dart';
+import '../../../domain/repositories/i_transaction_repository.dart';
 
 class TransactionController extends GetxController {
   final ITransactionRepository _transactionUseCase;

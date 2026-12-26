@@ -3,8 +3,8 @@ import 'dart:math';
 import 'package:bcrypt/bcrypt.dart';
 import 'package:get/state_manager.dart';
 import 'package:loggy/loggy.dart';
-import 'package:tester/domain/entities/category_info.dart';
-import 'package:tester/domain/repositories/i_user_repository.dart';
+import '../../../domain/entities/category_info.dart';
+import '../../../domain/repositories/i_user_repository.dart';
 
 import '../../domain/entities/user.dart';
 

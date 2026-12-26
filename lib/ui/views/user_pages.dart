@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:tester/ui/views/user_budget_page.dart';
-import 'package:tester/ui/views/user_info_page.dart';
-import 'package:tester/ui/views/user_insight_page.dart';
-import 'package:tester/ui/views/user_main_page.dart';
-import 'package:tester/ui/views/user_trans_page.dart';
+import '../../../ui/views/user_budget_page.dart';
+import '../../../ui/views/user_info_page.dart';
+import '../../../ui/views/user_insight_page.dart';
+import '../../../ui/views/user_main_page.dart';
+import '../../../ui/views/user_trans_page.dart';
 
 class UserPages extends StatefulWidget {
   const UserPages({super.key});

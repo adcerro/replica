@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:tester/ui/controllers/transaction_controller.dart';
+import '../../../ui/controllers/transaction_controller.dart';
 
 import '../../domain/entities/user.dart';
 import '../controllers/user_controller.dart';

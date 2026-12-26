@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:tester/ui/controllers/transaction_controller.dart';
-import 'package:tester/ui/controllers/user_controller.dart';
-import 'package:tester/ui/widgets/gradient_bakground.dart';
-import 'package:tester/ui/widgets/category_card.dart';
+import '../../../ui/controllers/transaction_controller.dart';
+import '../../../ui/controllers/user_controller.dart';
+import '../../../ui/widgets/gradient_bakground.dart';
+import '../../../ui/widgets/category_card.dart';
 
 class UserMainPage extends StatefulWidget {
   const UserMainPage({super.key});

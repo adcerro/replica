@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:tester/ui/widgets/custom_card.dart';
-import 'package:tester/ui/widgets/gradient_bakground.dart';
+import '../../../ui/widgets/custom_card.dart';
+import '../../../ui/widgets/gradient_bakground.dart';
 
 class WelcomeInfoPage extends StatelessWidget {
   const WelcomeInfoPage({super.key});

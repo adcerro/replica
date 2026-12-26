@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:loggy/loggy.dart';
-import 'package:tester/ui/widgets/custom_text_field.dart';
-import 'package:tester/ui/widgets/gradient_bakground.dart';
+import '../../../ui/widgets/custom_text_field.dart';
+import '../../../ui/widgets/gradient_bakground.dart';
 
 class BudgetPage extends StatelessWidget {
   const BudgetPage({super.key});

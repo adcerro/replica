@@ -1,12 +1,12 @@
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:loggy/loggy.dart';
-import 'package:tester/ui/controllers/transaction_controller.dart';
-import 'package:tester/ui/controllers/user_controller.dart';
-import 'package:tester/ui/widgets/custom_text_field.dart';
-import 'package:tester/ui/widgets/gradient_bakground.dart';
+import '../../../ui/controllers/transaction_controller.dart';
+import '../../../ui/controllers/user_controller.dart';
+import '../../../ui/widgets/custom_text_field.dart';
+import '../../../ui/widgets/gradient_bakground.dart';
 
 class StartPage extends StatefulWidget {
   const StartPage({super.key});

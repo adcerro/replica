@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:tester/ui/widgets/u_info_page_widgets/custom_expansion_tile.dart';
+import 'package:material_ui/material_ui.dart';
+import '../../../ui/widgets/u_info_page_widgets/custom_expansion_tile.dart';
 
 class DataExpansionTile extends CustomExpansionTile {
   const DataExpansionTile({super.key});

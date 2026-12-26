@@ -1,4 +1,4 @@
-import 'package:tester/domain/entities/transaction.dart';
+import '../../../domain/entities/transaction.dart';
 
 abstract class ITransactionLocalDatasource {
   Future<List<Transaction>?> getUserTransactions({required String userEmail});

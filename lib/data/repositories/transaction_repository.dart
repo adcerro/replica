@@ -1,6 +1,6 @@
-import 'package:tester/data/datasources/local/i_transaction_local_datasource.dart';
-import 'package:tester/domain/entities/transaction.dart' show Transaction;
-import 'package:tester/domain/repositories/i_transaction_repository.dart';
+import '../../../data/datasources/local/i_transaction_local_datasource.dart';
+import '../../../domain/entities/transaction.dart' show Transaction;
+import '../../../domain/repositories/i_transaction_repository.dart';
 
 class TransactionRepository implements ITransactionRepository {
   final ITransactionLocalDatasource _transactionLocalDataSource;

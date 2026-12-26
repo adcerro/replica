@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:tester/ui/controllers/user_controller.dart';
-import 'package:tester/ui/widgets/gradient_bakground.dart';
+import '../../../ui/controllers/user_controller.dart';
+import '../../../ui/widgets/gradient_bakground.dart';
 
 class ConfirmationPage extends StatelessWidget {
   const ConfirmationPage({super.key});

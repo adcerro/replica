@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:tester/ui/controllers/user_controller.dart';
-import 'package:tester/ui/widgets/u_info_page_widgets/data_expansion_tile.dart';
-import 'package:tester/ui/widgets/u_info_page_widgets/legal_expansion_tile.dart';
-import 'package:tester/ui/widgets/u_info_page_widgets/profile_expansion_tile.dart';
-import 'package:tester/ui/widgets/u_info_page_widgets/security_expansion_tile.dart';
-import 'package:tester/ui/widgets/u_info_page_widgets/settings_expansion_tile.dart';
+import '../../../ui/controllers/user_controller.dart';
+import '../../../ui/widgets/u_info_page_widgets/data_expansion_tile.dart';
+import '../../../ui/widgets/u_info_page_widgets/legal_expansion_tile.dart';
+import '../../../ui/widgets/u_info_page_widgets/profile_expansion_tile.dart';
+import '../../../ui/widgets/u_info_page_widgets/security_expansion_tile.dart';
+import '../../../ui/widgets/u_info_page_widgets/settings_expansion_tile.dart';
 
 import '../../domain/entities/user.dart';
 import '../widgets/gradient_bakground.dart';

@@ -1,7 +1,7 @@
 import 'package:hive_ce/hive.dart';
 import 'package:loggy/loggy.dart';
-import 'package:tester/data/datasources/local/i_transaction_local_datasource.dart';
-import 'package:tester/domain/entities/transaction.dart';
+import '../../../data/datasources/local/i_transaction_local_datasource.dart';
+import '../../../domain/entities/transaction.dart';
 
 class TransactionLocalDatasource implements ITransactionLocalDatasource {
   final _box = Hive.box<Transaction>('transactions');

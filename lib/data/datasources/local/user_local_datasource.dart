@@ -1,6 +1,6 @@
 import 'package:hive_ce/hive_ce.dart';
-import 'package:tester/data/datasources/local/i_user_local_datasource.dart';
-import 'package:tester/domain/entities/user.dart';
+import '../../../data/datasources/local/i_user_local_datasource.dart';
+import '../../../domain/entities/user.dart';
 
 class UserLocalDataSource implements IUserLocalDataSource {
   final _box = Hive.box<User>('users');

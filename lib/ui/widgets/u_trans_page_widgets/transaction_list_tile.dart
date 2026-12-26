@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:tester/domain/entities/transaction.dart';
-import 'package:tester/ui/controllers/user_controller.dart';
+import '../../../domain/entities/transaction.dart';
+import '../../../ui/controllers/user_controller.dart';
 
 class TransactionListTile extends StatelessWidget {
   final Color slateColor = const Color.fromARGB(150, 100, 116, 139);

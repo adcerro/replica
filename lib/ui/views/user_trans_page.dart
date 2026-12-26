@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:tester/domain/entities/transaction.dart';
-import 'package:tester/ui/controllers/transaction_controller.dart';
-import 'package:tester/ui/widgets/u_trans_page_widgets/no_transaction_container.dart';
-import 'package:tester/ui/widgets/u_trans_page_widgets/transaction_list_tile.dart';
-import 'package:tester/ui/widgets/u_trans_page_widgets/transaction_modal_sheet.dart';
+import '../../../domain/entities/transaction.dart';
+import '../../../ui/controllers/transaction_controller.dart';
+import '../../../ui/widgets/u_trans_page_widgets/no_transaction_container.dart';
+import '../../../ui/widgets/u_trans_page_widgets/transaction_list_tile.dart';
+import '../../../ui/widgets/u_trans_page_widgets/transaction_modal_sheet.dart';
 import '../../domain/entities/user.dart';
 import '../controllers/user_controller.dart';
 
