@@ -48,7 +48,7 @@ class _UserInfoPageState extends State<UserInfoPage> {
                       ),
                     ),
                     clipBehavior: .antiAlias,
-                    child: Image.asset('assets/intranquilo.png', height: 50),
+                    child: Image.asset('assets/intranquilo.jpeg', height: 50),
                   ),
                   SizedBox(height: 10),
                   Text(

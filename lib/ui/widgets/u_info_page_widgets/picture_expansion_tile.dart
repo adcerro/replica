@@ -17,7 +17,7 @@ class PictureExpansionTile extends CustomExpansionTile {
             context,
           ).labelMedium?.copyWith(color: slateColor, fontWeight: .bold),
         ),
-        DottedBorder(child: Image.asset('assets/intranquilo.png')),
+        DottedBorder(child: Image.asset('assets/intranquilo.jpeg')),
         const Divider(height: 20, thickness: 0.25),
         Text(
           'CAMBIAR',

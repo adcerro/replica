@@ -39,9 +39,9 @@ class GradientBackground extends StatelessWidget {
                       Color(0xFFF0C040),
                     ],
                     _ => [
-                      Color(0xFF042F2E),
-                      Color(0xFF0D6259), // 58% stop
-                      Color(0xFF0891B2),
+                      Color(0xFF251C3D),
+                      Color(0xFF332754), // 58% stop
+                      Color(0xFF7C63C1),
                     ],
                   },
                   stops: [0.0, 0.58, 1.0],

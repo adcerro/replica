@@ -68,7 +68,7 @@ class MyApp extends StatelessWidget {
       title: 'Intranquilo',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: Color.fromRGBO(5, 28, 27, 0),
+          seedColor: Color(0xFF251C3D),
         ),
         useMaterial3: true,
         textTheme: GoogleFonts.geistTextTheme(),
