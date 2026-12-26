@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:loggy/loggy.dart';
 import '../../../ui/widgets/custom_text_field.dart';
-import '../../../ui/widgets/gradient_bakground.dart';
+import '../../widgets/gradient_background.dart';
 
 class BudgetPage extends StatelessWidget {
   const BudgetPage({super.key});

@@ -8,7 +8,7 @@ import '../../../ui/widgets/u_info_page_widgets/security_expansion_tile.dart';
 import '../../../ui/widgets/u_info_page_widgets/settings_expansion_tile.dart';
 
 import '../../domain/entities/user.dart';
-import '../widgets/gradient_bakground.dart';
+import '../widgets/gradient_background.dart';
 import '../widgets/u_info_page_widgets/picture_expansion_tile.dart';
 
 class UserInfoPage extends StatefulWidget {

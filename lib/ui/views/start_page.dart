@@ -6,7 +6,7 @@ import 'package:loggy/loggy.dart';
 import '../../../ui/controllers/transaction_controller.dart';
 import '../../../ui/controllers/user_controller.dart';
 import '../../../ui/widgets/custom_text_field.dart';
-import '../../../ui/widgets/gradient_bakground.dart';
+import '../widgets/gradient_background.dart';
 
 class StartPage extends StatefulWidget {
   const StartPage({super.key});
@@ -91,13 +91,11 @@ class _StartPageState extends State<StartPage> {
         child: Center(
           child: SizedBox(
             width: 360,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 10,
+            child: ListView(
+              padding: .only(top: 25),
               children: register
                   ? registerScreen(context)
-                  : loginScreen(context),
+                  : loginScreen(context)
             ),
           ),
         ),
@@ -143,8 +141,9 @@ class _StartPageState extends State<StartPage> {
         ),
         textAlign: TextAlign.center,
       ),
-      SizedBox(height: 10),
+      const SizedBox(height: 10),
       registerLoginToggle(context),
+      const SizedBox(height: 10),
       Form(
         child: Column(
           spacing: 12,
@@ -300,8 +299,9 @@ class _StartPageState extends State<StartPage> {
         ),
         textAlign: TextAlign.center,
       ),
-      SizedBox(height: 10),
+      const SizedBox(height: 10),
       registerLoginToggle(context),
+      const SizedBox(height: 10),
       Form(
         child: Column(
           spacing: 12,

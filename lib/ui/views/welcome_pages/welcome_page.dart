@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import '../../../ui/widgets/gradient_bakground.dart';
+import '../../widgets/gradient_background.dart';
 
 class WelcomePage extends StatelessWidget {
   const WelcomePage({super.key});
