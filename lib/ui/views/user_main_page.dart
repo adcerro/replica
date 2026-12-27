@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+
 import '../../../ui/controllers/transaction_controller.dart';
 import '../../../ui/controllers/user_controller.dart';
 import '../widgets/gradient_background.dart';
@@ -52,9 +53,8 @@ class _UserMainPageState extends State<UserMainPage> {
     if (_userController.getLoggedUser() == null) {
       Get.offAllNamed('/start');
     }
-    TextStyle? littleTextStyle = TextTheme.of(
-      context,
-    ).bodyMedium?.copyWith(color: Colors.white.withValues(alpha: 0.8));
+    TextStyle? littleTextStyle = TextTheme.of(context).bodyMedium
+        ?.copyWith(color: Colors.white.withValues(alpha: 0.8));
     double spentFraction =
         _transactionController
             .getMonthTotal(month: DateTime.now().month)
@@ -77,7 +77,10 @@ class _UserMainPageState extends State<UserMainPage> {
       slivers: [
         SliverAppBar(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.only(
+              bottomRight: .circular(12),
+              bottomLeft: .circular(12),
+            ),
           ),
           floating: true,
           stretchTriggerOffset: 100,
@@ -112,7 +115,10 @@ class _UserMainPageState extends State<UserMainPage> {
             ],
           ),
           flexibleSpace: ClipRRect(
-            borderRadius: .circular(14),
+            borderRadius: .only(
+              bottomLeft: .circular(14),
+              bottomRight: .circular(14),
+            ),
             child: GradientBackground(
               color: bgColor,
               child: Container(
@@ -127,10 +133,8 @@ class _UserMainPageState extends State<UserMainPage> {
                     Text(statusMessage, style: littleTextStyle),
                     Text(
                       hideNumbers ? '****' : '\$ $remainingBudget',
-                      style: TextTheme.of(context).displayLarge?.copyWith(
-                        fontWeight: .bold,
-                        color: Colors.white,
-                      ),
+                      style: TextTheme.of(context).displayLarge
+                          ?.copyWith(fontWeight: .bold, color: Colors.white),
                     ),
                     Text(
                       'Disponible para gastar de tu presupuesto',
@@ -143,7 +147,7 @@ class _UserMainPageState extends State<UserMainPage> {
                       color: switch (bgColor) {
                         .danger => Color(0xFFF87171),
                         .warning => Color(0xFFF0C040),
-                        _ => Color(0xFF0891B2),
+                        _ => Theme.of(context).primaryColorLight,
                       },
                       borderRadius: BorderRadius.circular(12),
                     ),

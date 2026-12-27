@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+
 import '../../../domain/entities/transaction.dart';
 import '../../../ui/controllers/transaction_controller.dart';
 import '../../../ui/widgets/u_trans_page_widgets/no_transaction_container.dart';
@@ -32,6 +33,8 @@ class _UserTransactionPageState extends State<UserTransactionPage> {
   void addTransaction() {
     showModalBottomSheet(
       context: context,
+      scrollControlDisabledMaxHeightRatio:
+          MediaQuery.sizeOf(context).height > 1000 ? .5 : .65,
       builder: (context) => TransactionModalSheet(
         onSaveClicked: (transaction) async {
           await _transactionController.addTransaction(transaction: transaction);
@@ -47,6 +50,8 @@ class _UserTransactionPageState extends State<UserTransactionPage> {
 
   void editTransaction(Transaction transaction) {
     showModalBottomSheet(
+      scrollControlDisabledMaxHeightRatio:
+          MediaQuery.sizeOf(context).height > 1000 ? .5 : .65,
       context: context,
       builder: (context) => TransactionModalSheet(
         baseTransaction: transaction,
@@ -83,15 +88,13 @@ class _UserTransactionPageState extends State<UserTransactionPage> {
                 RichText(
                   text: TextSpan(
                     text: 'REGISTRO\n',
-                    style: TextTheme.of(
-                      context,
-                    ).labelLarge?.copyWith(color: slateColor),
+                    style: TextTheme.of(context).labelLarge
+                        ?.copyWith(color: slateColor),
                     children: [
                       TextSpan(
                         text: 'Movimientos',
-                        style: TextTheme.of(
-                          context,
-                        ).headlineLarge?.copyWith(fontWeight: .bold),
+                        style: TextTheme.of(context).headlineLarge
+                            ?.copyWith(fontWeight: .bold),
                       ),
                     ],
                   ),
