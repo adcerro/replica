@@ -165,32 +165,35 @@ class _UserBudgetPageState extends State<UserBudgetPage> {
                 )
               : SizedBox(),
         ),
-        SliverGrid.builder(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            mainAxisExtent: 130,
+        SliverPadding(
+          padding: const .symmetric(horizontal: 15),
+          sliver: SliverGrid.builder(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              mainAxisExtent: 130,
+            ),
+            itemCount: _userController.getLoggedUser()?.categories.length ?? 0,
+            itemBuilder: (context, index) {
+              String categoryName =
+                  _userController.getLoggedUser()?.categories.keys.elementAt(
+                    index,
+                  ) ??
+                  '';
+              CategoryInfo? categoryInfo = _userController
+                  .getLoggedUser()
+                  ?.categories[categoryName];
+              return CategoryCard(
+                foregroundColor: Color(categoryInfo?.color ?? 0xFF808080),
+                emojiIcon: categoryInfo?.icon ?? '',
+                title: categoryName,
+                spent: 0,
+                budget: categoryInfo?.budget ?? 0,
+                hideAmounts: false,
+              );
+            },
           ),
-          itemCount: _userController.getLoggedUser()?.categories.length ?? 0,
-          itemBuilder: (context, index) {
-            String categoryName =
-                _userController.getLoggedUser()?.categories.keys.elementAt(
-                  index,
-                ) ??
-                '';
-            CategoryInfo? categoryInfo = _userController
-                .getLoggedUser()
-                ?.categories[categoryName];
-            return CategoryCard(
-              foregroundColor: Color(categoryInfo?.color ?? 0xFF808080),
-              emojiIcon: categoryInfo?.icon ?? '',
-              title: categoryName,
-              spent: 0,
-              budget: categoryInfo?.budget ?? 0,
-              hideAmounts: false,
-            );
-          },
         ),
       ],
     );
