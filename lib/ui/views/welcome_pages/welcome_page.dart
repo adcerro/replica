@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import '../../theme/app_colors.dart';
 import '../../widgets/gradient_background.dart';
 
 class WelcomePage extends StatelessWidget {
@@ -8,7 +9,7 @@ class WelcomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFF0D6259),
+      backgroundColor: AppColors.midnightPlum,
       body: GradientBackground(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -17,18 +18,18 @@ class WelcomePage extends StatelessWidget {
             Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.white),
+                border: Border.all(color: AppColors.cottonCloud),
               ),
-              child: Icon(
+              child: const Icon(
                 Icons.bar_chart_rounded,
-                color: Colors.white,
+                color: AppColors.cottonCloud,
                 size: 70,
               ),
             ),
             Text(
               'Intranquilo',
               style: TextTheme.of(context).displayLarge?.copyWith(
-                color: Colors.white,
+                color: AppColors.cottonCloud,
                 fontSize: 40,
                 fontWeight: FontWeight(700),
               ),
@@ -36,7 +37,7 @@ class WelcomePage extends StatelessWidget {
             Text(
               'Tu espacio financiero,\nen paz',
               style: TextTheme.of(context).displaySmall?.copyWith(
-                color: Colors.white.withValues(alpha: 0.8),
+                color: AppColors.cottonCloud.withValues(alpha: 0.8),
                 fontSize: 18,
                 fontWeight: FontWeight(500),
               ),
@@ -45,15 +46,17 @@ class WelcomePage extends StatelessWidget {
             Text(
               'Registra, protege y entiende\ntus finanzas personales.',
               style: TextTheme.of(context).bodySmall?.copyWith(
-                color: Colors.white.withValues(alpha: 0.75),
+                color: AppColors.cottonCloud.withValues(alpha: 0.75),
                 fontSize: 14,
               ),
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                fixedSize: Size(360, 50),
+                fixedSize: const Size(360, 50),
+                backgroundColor: AppColors.blushBerry,
+                foregroundColor: AppColors.midnightPlum,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadiusGeometry.circular(10),
                 ),
@@ -65,7 +68,7 @@ class WelcomePage extends StatelessWidget {
               onPressed: () {
                 Get.toNamed('/welcome_info');
               },
-              child: Text('Empezar →'),
+              child: const Text('Empezar →'),
             ),
           ],
         ),

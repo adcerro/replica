@@ -9,6 +9,7 @@ import '../../../ui/widgets/u_budget_page_widgets/budget_card.dart';
 import '../../../ui/widgets/u_budget_page_widgets/income_card.dart';
 
 import '../../domain/entities/category_info.dart';
+import '../theme/app_colors.dart';
 import '../widgets/u_budget_page_widgets/create_category_card.dart';
 
 class UserBudgetPage extends StatefulWidget {
@@ -19,7 +20,6 @@ class UserBudgetPage extends StatefulWidget {
 }
 
 class _UserBudgetPageState extends State<UserBudgetPage> {
-  final Color slateColor = Color.fromARGB(150, 100, 116, 139);
   final UserController _userController = Get.find();
   final TransactionController _transactionController = Get.find();
   bool editIncome = false;
@@ -30,7 +30,7 @@ class _UserBudgetPageState extends State<UserBudgetPage> {
     return CustomScrollView(
       slivers: [
         SliverAppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: AppColors.cottonCloud,
           collapsedHeight: 120,
           flexibleSpace: Container(
             margin: .all(15),
@@ -40,13 +40,14 @@ class _UserBudgetPageState extends State<UserBudgetPage> {
                 text: 'CONTROL\n',
                 style: TextTheme.of(
                   context,
-                ).labelLarge?.copyWith(color: slateColor),
+                ).labelLarge?.copyWith(color: AppColors.mutedPlum),
                 children: [
                   TextSpan(
                     text: 'Presupuesto',
-                    style: TextTheme.of(
-                      context,
-                    ).headlineLarge?.copyWith(fontWeight: .bold),
+                    style: TextTheme.of(context).headlineLarge?.copyWith(
+                      fontWeight: .bold,
+                      color: AppColors.midnightPlum,
+                    ),
                   ),
                 ],
               ),
@@ -104,7 +105,7 @@ class _UserBudgetPageState extends State<UserBudgetPage> {
               children: [
                 Container(
                   decoration: BoxDecoration(
-                    color: Theme.of(context).primaryColor,
+                    color: AppColors.blushBerry,
                     borderRadius: .circular(14),
                   ),
                   height: 15,
@@ -114,17 +115,26 @@ class _UserBudgetPageState extends State<UserBudgetPage> {
                   'BOLSILLOS',
                   style: TextTheme.of(
                     context,
-                  ).labelLarge?.copyWith(color: slateColor),
+                  ).labelLarge?.copyWith(color: AppColors.mutedPlum),
                 ),
-                Spacer(),
+                const Spacer(),
                 !createCategory
                     ? TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: AppColors.midnightPlum,
+                          backgroundColor: AppColors.blushBerry.withValues(
+                            alpha: 0.2,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: .circular(10),
+                          ),
+                        ),
                         onPressed: () => setState(() {
                           createCategory = true;
                         }),
-                        child: Text('+ Agregar'),
+                        child: const Text('+ Agregar'),
                       )
-                    : SizedBox(),
+                    : const SizedBox(),
               ],
             ),
           ),

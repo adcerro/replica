@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import '../../theme/app_colors.dart';
 
 class BudgetCard extends StatelessWidget {
   final bool editMode;
   final double budget;
   final double spent;
-  final Color slateColor = const Color.fromARGB(150, 100, 116, 139);
+  final Color slateColor = AppColors.mutedPlum;
   final VoidCallback? onEditClicked;
   final VoidCallback? onExitClicked;
   final ValueSetter<double>? onSaveClicked;
@@ -89,11 +90,11 @@ class BudgetCard extends StatelessWidget {
 
   Widget editBuild(BuildContext context) {
     final enabledBorder = OutlineInputBorder(
-      borderSide: BorderSide(color: slateColor.withValues(alpha: 0.1)),
+      borderSide: const BorderSide(color: AppColors.borderPlum),
       borderRadius: BorderRadius.circular(12),
     );
     final focusedBorder = OutlineInputBorder(
-      borderSide: BorderSide(color: Colors.teal),
+      borderSide: const BorderSide(color: AppColors.blushBerry, width: 1.5),
       borderRadius: BorderRadius.circular(12),
     );
     TextEditingController budgetController = TextEditingController();
@@ -105,7 +106,7 @@ class BudgetCard extends StatelessWidget {
           children: [
             Container(
               decoration: BoxDecoration(
-                color: Theme.of(context).primaryColor,
+                color: AppColors.peachyCoral,
                 borderRadius: .circular(14),
               ),
               height: 15,
@@ -132,27 +133,27 @@ class BudgetCard extends StatelessWidget {
                   focusedBorder: focusedBorder,
                   hintText: budget.toString(),
                   filled: true,
-                  fillColor: slateColor.withValues(alpha: 0.05),
-                  focusColor: Colors.white,
+                  fillColor: AppColors.surfaceTint,
+                  focusColor: AppColors.pureWhite,
                 ),
               ),
             ),
             TextButton(
               style: TextButton.styleFrom(
                 padding: .all(20),
-                foregroundColor: Colors.white,
-                backgroundColor: Theme.of(context).primaryColor,
+                foregroundColor: AppColors.midnightPlum,
+                backgroundColor: AppColors.blushBerry,
                 shape: RoundedRectangleBorder(borderRadius: .circular(12)),
               ),
               onPressed: () {
                 onSaveClicked!(double.parse(budgetController.text));
               },
-              child: Text('Guardar'),
+              child: const Text('Guardar'),
             ),
             IconButton(
               style: IconButton.styleFrom(foregroundColor: slateColor),
               onPressed: onExitClicked,
-              icon: Icon(Icons.close),
+              icon: const Icon(Icons.close),
             ),
           ],
         ),
@@ -166,7 +167,7 @@ class BudgetCard extends StatelessWidget {
       margin: .all(15),
       padding: .all(15),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.pureWhite,
         borderRadius: .circular(14),
         boxShadow: kElevationToShadow[1],
       ),

@@ -1,6 +1,7 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../ui/widgets/u_info_page_widgets/custom_expansion_tile.dart';
+import '../../theme/app_colors.dart';
 
 class PictureExpansionTile extends CustomExpansionTile {
   const PictureExpansionTile({super.key});
@@ -27,12 +28,12 @@ class PictureExpansionTile extends CustomExpansionTile {
         ),
         TextButton(
           style: TextButton.styleFrom(
-            backgroundColor: Theme.of(context).primaryColor,
-            foregroundColor: Colors.white,
+            backgroundColor: AppColors.blushBerry,
+            foregroundColor: AppColors.midnightPlum,
             shape: RoundedRectangleBorder(borderRadius: .circular(12)),
           ),
           onPressed: () {},
-          child: Text('Subir nueva foto'),
+          child: const Text('Subir nueva foto'),
         ),
         const Divider(height: 20, thickness: 0.25),
         Text(
@@ -43,12 +44,12 @@ class PictureExpansionTile extends CustomExpansionTile {
         ),
         TextButton(
           style: TextButton.styleFrom(
-            backgroundColor: Colors.red,
-            foregroundColor: Colors.white,
+            backgroundColor: AppColors.peachyCoral,
+            foregroundColor: AppColors.midnightPlum,
             shape: RoundedRectangleBorder(borderRadius: .circular(12)),
           ),
           onPressed: () {},
-          child: Text('Remover foto'),
+          child: const Text('Remover foto'),
         ),
       ],
     );

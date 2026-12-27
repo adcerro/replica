@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../theme/app_colors.dart';
 
 enum GradientBackgroundColor { okay, warning, danger }
 
@@ -28,23 +29,23 @@ class GradientBackground extends StatelessWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: switch (color) {
-                    GradientBackgroundColor.danger => [
-                      Color(0xFF2D0A0A),
-                      Color(0xFFB02020), // 58% stop
-                      Color(0xFFF87171),
+                    GradientBackgroundColor.danger => const [
+                      AppColors.midnightPlum,
+                      Color(0xFFB83A63), // 58% stop (deep Blush Berry)
+                      AppColors.peachyCoral,
                     ],
-                    GradientBackgroundColor.warning => [
-                      Color(0xFF1C0F00),
-                      Color(0xFFA05209), // 58% stop
-                      Color(0xFFF0C040),
+                    GradientBackgroundColor.warning => const [
+                      AppColors.midnightPlum,
+                      Color(0xFFA85C3A), // 58% stop (warm Peachy Coral)
+                      AppColors.honeyStarlight,
                     ],
-                    _ => [
-                      Color(0xFF251C3D),
-                      Color(0xFF332754), // 58% stop
-                      Color(0xFF7C63C1),
+                    _ => const [
+                      AppColors.midnightPlum,
+                      AppColors.twilightPlum, // 58% stop
+                      AppColors.plumGlow,
                     ],
                   },
-                  stops: [0.0, 0.58, 1.0],
+                  stops: const [0.0, 0.58, 1.0],
                 ),
               ),
             ),
@@ -57,7 +58,7 @@ class GradientBackground extends StatelessWidget {
                 height: topCircleSize,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.white.withValues(alpha: 0.05),
+                  color: AppColors.cottonCloud.withValues(alpha: 0.05),
                 ),
               ),
             ),
@@ -71,7 +72,7 @@ class GradientBackground extends StatelessWidget {
                 height: bottomCircleSize,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.white.withValues(alpha: 0.05),
+                  color: AppColors.cottonCloud.withValues(alpha: 0.05),
                 ),
               ),
             ),

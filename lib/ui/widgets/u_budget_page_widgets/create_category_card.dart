@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../../../ui/widgets/u_budget_page_widgets/icon_modal_sheet.dart';
+import '../../theme/app_colors.dart';
 
 class CreateCategoryCard extends StatefulWidget {
   const CreateCategoryCard({
@@ -17,25 +18,25 @@ class CreateCategoryCard extends StatefulWidget {
 }
 
 class _CreateCategoryCardState extends State<CreateCategoryCard> {
-  final Color slateColor = const Color.fromARGB(150, 100, 116, 139);
+  final Color slateColor = AppColors.mutedPlum;
   String selectedIcon = '💳';
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _budgetController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     final enabledBorder = OutlineInputBorder(
-      borderSide: BorderSide(color: slateColor.withValues(alpha: 0.1)),
+      borderSide: const BorderSide(color: AppColors.borderPlum),
       borderRadius: BorderRadius.circular(12),
     );
     final focusedBorder = OutlineInputBorder(
-      borderSide: BorderSide(color: Colors.teal),
+      borderSide: const BorderSide(color: AppColors.blushBerry, width: 1.5),
       borderRadius: BorderRadius.circular(12),
     );
     return Container(
       margin: .symmetric(horizontal: 15),
       padding: .all(15),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.pureWhite,
         borderRadius: .circular(14),
         boxShadow: kElevationToShadow[1],
       ),
@@ -60,7 +61,7 @@ class _CreateCategoryCardState extends State<CreateCategoryCard> {
                 ),
                 onPressed: () {
                   showModalBottomSheet(
-                    backgroundColor: Colors.white,
+                    backgroundColor: AppColors.cottonCloud,
                     showDragHandle: true,
                     context: context,
                     builder: (context) {
@@ -88,13 +89,13 @@ class _CreateCategoryCardState extends State<CreateCategoryCard> {
                       top: 30,
                       left: 30,
                       child: CircleAvatar(
-                        backgroundColor: Theme.of(context).primaryColor,
+                        backgroundColor: AppColors.blushBerry,
                         radius: 10,
                         child: Text(
                           '✎',
                           style: TextTheme.of(
                             context,
-                          ).labelSmall?.copyWith(color: Colors.white),
+                          ).labelSmall?.copyWith(color: AppColors.midnightPlum),
                         ),
                       ),
                     ),
@@ -110,8 +111,8 @@ class _CreateCategoryCardState extends State<CreateCategoryCard> {
                     enabledBorder: enabledBorder,
                     focusedBorder: focusedBorder,
                     filled: true,
-                    fillColor: slateColor.withValues(alpha: 0.05),
-                    focusColor: Colors.white,
+                    fillColor: AppColors.surfaceTint,
+                    focusColor: AppColors.pureWhite,
                   ),
                 ),
               ),
@@ -127,8 +128,8 @@ class _CreateCategoryCardState extends State<CreateCategoryCard> {
               enabledBorder: enabledBorder,
               focusedBorder: focusedBorder,
               filled: true,
-              fillColor: slateColor.withValues(alpha: 0.05),
-              focusColor: Colors.white,
+              fillColor: AppColors.surfaceTint,
+              focusColor: AppColors.pureWhite,
             ),
           ),
           Row(
@@ -137,8 +138,8 @@ class _CreateCategoryCardState extends State<CreateCategoryCard> {
               Expanded(
                 child: TextButton(
                   style: TextButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: Theme.of(context).primaryColor,
+                    foregroundColor: AppColors.midnightPlum,
+                    backgroundColor: AppColors.blushBerry,
                     shape: RoundedRectangleBorder(borderRadius: .circular(12)),
                   ),
                   onPressed: () {

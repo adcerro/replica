@@ -8,6 +8,7 @@ import '../../../ui/widgets/u_trans_page_widgets/transaction_list_tile.dart';
 import '../../../ui/widgets/u_trans_page_widgets/transaction_modal_sheet.dart';
 import '../../domain/entities/user.dart';
 import '../controllers/user_controller.dart';
+import '../theme/app_colors.dart';
 
 class UserTransactionPage extends StatefulWidget {
   const UserTransactionPage({super.key});
@@ -19,7 +20,6 @@ class _UserTransactionPageState extends State<UserTransactionPage> {
   final UserController _userController = Get.find();
   final TransactionController _transactionController = Get.find();
   late User? user = _userController.getLoggedUser();
-  final Color slateColor = Color.fromARGB(150, 100, 116, 139);
   late Future<List<Transaction>?> userTransactions;
 
   @override
@@ -77,7 +77,7 @@ class _UserTransactionPageState extends State<UserTransactionPage> {
     return CustomScrollView(
       slivers: [
         SliverAppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: AppColors.cottonCloud,
           collapsedHeight: 120,
           flexibleSpace: Container(
             margin: .all(15),
@@ -88,21 +88,24 @@ class _UserTransactionPageState extends State<UserTransactionPage> {
                 RichText(
                   text: TextSpan(
                     text: 'REGISTRO\n',
-                    style: TextTheme.of(context).labelLarge
-                        ?.copyWith(color: slateColor),
+                    style: TextTheme.of(context).labelLarge?.copyWith(
+                      color: AppColors.mutedPlum,
+                    ),
                     children: [
                       TextSpan(
                         text: 'Movimientos',
-                        style: TextTheme.of(context).headlineLarge
-                            ?.copyWith(fontWeight: .bold),
+                        style: TextTheme.of(context).headlineLarge?.copyWith(
+                          fontWeight: .bold,
+                          color: AppColors.midnightPlum,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 IconButton(
                   style: IconButton.styleFrom(
-                    backgroundColor: Theme.of(context).primaryColor,
-                    foregroundColor: Colors.white,
+                    backgroundColor: AppColors.blushBerry,
+                    foregroundColor: AppColors.midnightPlum,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -110,7 +113,7 @@ class _UserTransactionPageState extends State<UserTransactionPage> {
                   onPressed: () {
                     addTransaction();
                   },
-                  icon: Icon(Icons.add),
+                  icon: const Icon(Icons.add),
                 ),
               ],
             ),
@@ -161,15 +164,15 @@ class _UserTransactionPageState extends State<UserTransactionPage> {
                           Text(
                             '${entry.key.day}/${entry.key.month}/${entry.key.year}',
                             style: TextTheme.of(context).labelMedium?.copyWith(
-                              color: slateColor,
+                              color: AppColors.mutedPlum,
                               fontWeight: .bold,
                             ),
                           ),
-                          Expanded(child: Divider(thickness: 0.25)),
+                          const Expanded(child: Divider(thickness: 0.5)),
                           Text(
                             '\$ ${totalForDate.abs()}',
                             style: TextTheme.of(context).labelMedium?.copyWith(
-                              color: slateColor,
+                              color: AppColors.midnightPlum,
                               fontWeight: .bold,
                             ),
                           ),

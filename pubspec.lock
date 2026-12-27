@@ -181,10 +181,10 @@ packages:
     dependency: "direct main"
     description:
       name: cupertino_icons
-      sha256: "41e005c33bd814be4d3096aff55b1908d419fde52ca656c8c47719ec745873cd"
+      sha256: b7cc2390aac296c083bea762859413eb1cf5b630c70e0c7e4d831018f762a8b2
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.9"
+    version: "2.0.0"
   cupertino_ui:
     dependency: transitive
     description:
@@ -292,10 +292,10 @@ packages:
     dependency: "direct main"
     description:
       name: google_fonts
-      sha256: e3cb3ee6b47fd2472c23de6da5744796a4da195137759ddb3fbcc9467b7b3c7d
+      sha256: fdbbfbbb1a62f376ab29fa9627561d389751fb984da0b630ce3326e272911c8a
       url: "https://pub.dev"
     source: hosted
-    version: "8.2.1"
+    version: "9.0.0"
   graphs:
     dependency: transitive
     description:
@@ -308,26 +308,26 @@ packages:
     dependency: "direct main"
     description:
       name: hive_ce
-      sha256: "47abfd03d14a90d57dbbc03caac3cecfdc200675eaa69df0d2812522d198fd50"
+      sha256: d453c86c2b4712a486a1b7550d1adfd1f3886f37aa26e14066753bda79ad3aef
       url: "https://pub.dev"
     source: hosted
-    version: "2.26.5"
+    version: "2.26.7"
   hive_ce_flutter:
     dependency: "direct main"
     description:
       name: hive_ce_flutter
-      sha256: c3b5034df6554525c445c164921be6feb88a84781b49807103c59fc83f861a7c
+      sha256: "31d1983106ed341439894acb9cc4f6cc66aecdb595dd3385b9aa2c69357268b9"
       url: "https://pub.dev"
     source: hosted
-    version: "2.6.3"
+    version: "2.6.4"
   hive_ce_generator:
     dependency: "direct dev"
     description:
       name: hive_ce_generator
-      sha256: eb55f54ccccc58425c88ffd705507fe3bc126565f0176980233c3bbe8ef64225
+      sha256: "35c849255c28591898417e5fb9434dde59b5d55cc18008564fe8610b7a7db3cc"
       url: "https://pub.dev"
     source: hosted
-    version: "1.13.1"
+    version: "1.13.2"
   hooks:
     dependency: transitive
     description:
@@ -396,10 +396,10 @@ packages:
     dependency: transitive
     description:
       name: isolate_channel
-      sha256: c79d7ac344e6f7cd2e42b006b920be990136a59aa763f15c3c490350907710a4
+      sha256: b4789e9dc22ac2bced23d03329ea990a4a3856479e8be6c550d9b6be36ee0870
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.3"
+    version: "0.6.4"
   jni:
     dependency: transitive
     description:
@@ -793,10 +793,10 @@ packages:
     dependency: transitive
     description:
       name: vector_math
-      sha256: "92b9910f66ed1057fd4da7b040ae7c74cafacf885bdc81be496928d5049b032d"
+      sha256: fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc
       url: "https://pub.dev"
     source: hosted
-    version: "2.4.3"
+    version: "2.4.4"
   vm_service:
     dependency: transitive
     description:

@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:loggy/loggy.dart';
+
 import '../../../domain/entities/transaction.dart';
 import '../../../ui/controllers/user_controller.dart';
+import '../../theme/app_colors.dart';
 
 class TransactionModalSheet extends StatefulWidget {
   final ValueSetter<Transaction>? onSaveClicked;
@@ -17,7 +19,7 @@ class TransactionModalSheet extends StatefulWidget {
 }
 
 class _TransactionModalSheetState extends State<TransactionModalSheet> {
-  Color indicatorColor = const Color.fromARGB(255, 100, 116, 139);
+  Color indicatorColor = AppColors.peachyCoral;
   bool incomeLabelBackground = true;
   DateTime today = DateTime.now().toLocal();
   DateTime? pickedDate;
@@ -50,18 +52,18 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final Color slateColor = Color.fromARGB(150, 100, 116, 139);
+    final Color slateColor = AppColors.mutedPlum;
     final enabledBorder = OutlineInputBorder(
-      borderSide: BorderSide(color: slateColor.withValues(alpha: 0.1)),
+      borderSide: const BorderSide(color: AppColors.borderPlum),
       borderRadius: BorderRadius.circular(12),
     );
     final focusedBorder = OutlineInputBorder(
-      borderSide: BorderSide(color: Colors.teal),
+      borderSide: const BorderSide(color: AppColors.blushBerry, width: 1.5),
       borderRadius: BorderRadius.circular(12),
     );
     bool isEdit = widget.baseTransaction != null;
     return Container(
-      padding: EdgeInsets.all(10),
+      padding: const EdgeInsets.all(10),
       child: DefaultTabController(
         length: 2,
         child: Column(
@@ -72,7 +74,7 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
               height: 5,
               width: 40,
               decoration: BoxDecoration(
-                color: Theme.of(context).primaryColor,
+                color: AppColors.blushBerry,
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
@@ -81,9 +83,8 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
               children: [
                 Text(
                   isEdit ? 'Editar gasto' : 'Nuevo gasto',
-                  style: TextTheme.of(
-                    context,
-                  ).headlineSmall?.copyWith(fontWeight: .bold),
+                  style: TextTheme.of(context).headlineSmall
+                      ?.copyWith(fontWeight: .bold),
                   textAlign: .start,
                 ),
                 IconButton(
@@ -103,12 +104,11 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
                     hintText: isEdit
                         ? '${widget.baseTransaction!.label} ${widget.baseTransaction!.value.abs()}'
                         : 'ej. Café 8000',
-                    hintStyle: TextTheme.of(
-                      context,
-                    ).bodyMedium?.copyWith(color: slateColor),
+                    hintStyle: TextTheme.of(context).bodyMedium
+                        ?.copyWith(color: slateColor),
                     filled: true,
-                    fillColor: slateColor.withValues(alpha: .05),
-                    focusColor: Colors.white,
+                    fillColor: AppColors.surfaceTint,
+                    focusColor: AppColors.pureWhite,
                   ),
                   maxLines: 2,
                 ),
@@ -168,17 +168,17 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
               onTap: (value) {
                 if (value != 0) {
                   setState(() {
-                    indicatorColor = Color(0xFF00C950);
+                    indicatorColor = AppColors.mintSpark;
                     incomeLabelBackground = false;
                   });
                 } else {
                   setState(() {
-                    indicatorColor = Color.fromARGB(255, 100, 116, 139);
+                    indicatorColor = AppColors.peachyCoral;
                     incomeLabelBackground = true;
                   });
                 }
               },
-              overlayColor: WidgetStatePropertyAll(Colors.transparent),
+              overlayColor: const WidgetStatePropertyAll(Colors.transparent),
               indicatorWeight: 0,
               dividerHeight: 0,
               indicatorSize: .tab,
@@ -186,10 +186,11 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
                 color: indicatorColor,
                 borderRadius: BorderRadius.circular(14),
               ),
-              labelPadding: EdgeInsets.symmetric(horizontal: 10),
-              labelStyle: TextTheme.of(
-                context,
-              ).labelLarge?.copyWith(fontWeight: .bold, color: Colors.white),
+              labelPadding: const EdgeInsets.symmetric(horizontal: 10),
+              labelColor: AppColors.midnightPlum,
+              unselectedLabelColor: AppColors.mutedPlum,
+              labelStyle: TextTheme.of(context).labelLarge
+                  ?.copyWith(fontWeight: .bold),
               tabs: [
                 Tab(
                   child: Container(
@@ -197,7 +198,9 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
                     width: 200,
                     alignment: .center,
                     decoration: BoxDecoration(
-                      color: slateColor.withValues(alpha: 0.1),
+                      color: !incomeLabelBackground
+                          ? slateColor.withValues(alpha: 0.1)
+                          : null,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Text('💳 Gasto'),
@@ -232,17 +235,15 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
                                 widget.baseTransaction!.category.isNotEmpty
                             ? widget.baseTransaction!.category
                             : 'Categoria (Opcional)',
-                        textStyle: TextTheme.of(
-                          context,
-                        ).bodySmall?.copyWith(color: slateColor),
+                        textStyle: TextTheme.of(context).bodySmall
+                            ?.copyWith(color: slateColor),
                         inputDecorationTheme: InputDecorationTheme(
                           enabledBorder: enabledBorder,
                           focusedBorder: focusedBorder,
                           filled: true,
                           fillColor: slateColor.withValues(alpha: 0.1),
-                          hintStyle: TextTheme.of(
-                            context,
-                          ).bodySmall?.copyWith(color: slateColor),
+                          hintStyle: TextTheme.of(context).bodySmall
+                              ?.copyWith(color: slateColor),
                         ),
                         width: .maxFinite,
                         showTrailingIcon: false,
@@ -272,7 +273,8 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
                       SizedBox(height: 10),
                       TextButton(
                         style: TextButton.styleFrom(
-                          backgroundColor: Theme.of(context).primaryColor,
+                          backgroundColor: AppColors.peachyCoral,
+                          foregroundColor: AppColors.midnightPlum,
                           fixedSize: const Size(.maxFinite, 50),
                           shape: RoundedRectangleBorder(
                             borderRadius: .circular(14),
@@ -285,7 +287,7 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
                           isEdit ? 'Guardar cambios' : 'Registrar gasto',
                           style: TextTheme.of(context).labelLarge?.copyWith(
                             fontWeight: .bold,
-                            color: Colors.white,
+                            color: AppColors.midnightPlum,
                           ),
                         ),
                       ),
@@ -295,7 +297,8 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
                     children: [
                       TextButton(
                         style: TextButton.styleFrom(
-                          backgroundColor: Color(0xFF00C950),
+                          backgroundColor: AppColors.mintSpark,
+                          foregroundColor: AppColors.midnightPlum,
                           fixedSize: const Size(.maxFinite, 50),
                           shape: RoundedRectangleBorder(
                             borderRadius: .circular(14),
@@ -308,7 +311,7 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
                           isEdit ? 'Guardar cambios' : 'Registrar ingreso',
                           style: TextTheme.of(context).labelLarge?.copyWith(
                             fontWeight: .bold,
-                            color: Colors.white,
+                            color: AppColors.midnightPlum,
                           ),
                         ),
                       ),

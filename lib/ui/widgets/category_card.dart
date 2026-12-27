@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../theme/app_colors.dart';
 
 class CategoryCard extends StatelessWidget {
   final Color foregroundColor;
@@ -24,7 +25,7 @@ class CategoryCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.pureWhite,
         border: .fromLTRB(top: BorderSide(width: 2, color: foregroundColor)),
         borderRadius: BorderRadius.circular(14),
         boxShadow: kElevationToShadow[1],
@@ -70,9 +71,10 @@ class CategoryCard extends StatelessWidget {
           ),
           LinearProgressIndicator(
             value: spent / budget,
+            color: AppColors.mintSpark,
             borderRadius: BorderRadius.circular(12),
             minHeight: 10,
-            backgroundColor: Color.fromARGB(40, 100, 116, 139),
+            backgroundColor: AppColors.chipTint,
           ),
         ],
       ),

@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import '../../theme/app_colors.dart';
 
 class CustomExpansionTile extends StatelessWidget {
-  final Color slateColor = const Color.fromARGB(150, 100, 116, 139);
+  final Color slateColor = AppColors.mutedPlum;
   final String title;
   final String emojiIcon;
   final List<Widget> children;
@@ -27,25 +28,26 @@ class CustomExpansionTile extends StatelessWidget {
           'Haz clic para expandir/contraer',
           style: TextTheme.of(context).bodySmall?.copyWith(color: slateColor),
         ),
-        collapsedIconColor: Theme.of(context).primaryColor,
-        collapsedBackgroundColor: Colors.white,
+        collapsedIconColor: AppColors.blushBerry,
+        iconColor: AppColors.blushBerry,
+        collapsedBackgroundColor: AppColors.pureWhite,
+        backgroundColor: AppColors.pureWhite,
         collapsedShape: RoundedRectangleBorder(
-          side: BorderSide(color: slateColor.withValues(alpha: .2)),
+          side: const BorderSide(color: AppColors.borderPlum),
           borderRadius: .circular(14),
         ),
         shape: RoundedRectangleBorder(
-          side: BorderSide(color: slateColor.withValues(alpha: .2)),
+          side: const BorderSide(color: AppColors.borderPlum),
           borderRadius: .circular(14),
         ),
         leading: Container(
           decoration: BoxDecoration(
-            color: slateColor.withValues(alpha: 0.1),
+            color: AppColors.surfaceTint,
             borderRadius: .circular(12),
           ),
           padding: .all(5),
           child: Text(emojiIcon, style: TextTheme.of(context).headlineSmall),
         ),
-
         expandedCrossAxisAlignment: expandedCrossAxisAlignment,
         children: children,
       ),

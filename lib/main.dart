@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import 'package:loggy/loggy.dart';
 import 'package:intranquilo/data/datasources/local/i_transaction_local_datasource.dart';
@@ -17,6 +16,7 @@ import 'package:intranquilo/domain/repositories/i_user_repository.dart';
 import 'package:intranquilo/hive/hive_registrar.g.dart';
 import 'package:intranquilo/ui/controllers/transaction_controller.dart';
 import 'package:intranquilo/ui/controllers/user_controller.dart';
+import 'package:intranquilo/ui/theme/app_theme.dart';
 import 'package:intranquilo/ui/views/welcome_pages/budget_page.dart';
 import 'package:intranquilo/ui/views/welcome_pages/confirmation_page.dart';
 import 'package:intranquilo/ui/views/welcome_pages/income_page.dart';
@@ -67,13 +67,7 @@ class MyApp extends StatelessWidget {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       debugShowCheckedModeBanner: false,
       title: 'Intranquilo',
-      theme: .from(
-        colorScheme: .fromSeed(
-          seedColor: Color(0xFF251C3D),
-        ),
-        useMaterial3: true,
-        textTheme: GoogleFonts.geistTextTheme(),
-      ),
+      themeMode: .light,
       initialRoute: '/',
       getPages: [
         GetPage(name: '/', page: () => WelcomePage()),

@@ -5,6 +5,7 @@ import '../../../ui/views/user_info_page.dart';
 import '../../../ui/views/user_insight_page.dart';
 import '../../../ui/views/user_main_page.dart';
 import '../../../ui/views/user_trans_page.dart';
+import '../theme/app_colors.dart';
 
 class UserPages extends StatefulWidget {
   const UserPages({super.key});
@@ -17,55 +18,68 @@ class _UserPagesState extends State<UserPages> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 248, 250, 252),
+      backgroundColor: AppColors.cottonCloud,
       body: switch (_selectedIndex) {
-        0 => UserMainPage(),
-        1 => UserTransactionPage(),
-        2 => UserBudgetPage(),
+        0 => const UserMainPage(),
+        1 => const UserTransactionPage(),
+        2 => const UserBudgetPage(),
         3 => UserInsightPage(),
-        4 => UserInfoPage(),
-        _ => UserMainPage(),
+        4 => const UserInfoPage(),
+        _ => const UserMainPage(),
       },
       bottomNavigationBar: NavigationBar(
-        shadowColor: Color.fromARGB(15, 15, 23, 42),
-        backgroundColor: Colors.white.withValues(alpha: 0.96),
-        indicatorColor: Theme.of(context).primaryColor,
+        shadowColor: AppColors.shadowPlum,
+        backgroundColor: AppColors.cottonCloud.withValues(alpha: 0.96),
+        indicatorColor: AppColors.blushBerry,
         indicatorShape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(12),
         ),
         labelTextStyle: WidgetStatePropertyAll(
           TextTheme.of(context).labelSmall?.copyWith(
             fontSize: MediaQuery.sizeOf(context).width < 500 ? 9 : 12,
+            color: AppColors.midnightPlum,
+            fontWeight: FontWeight.w600,
           ),
         ),
-
-        destinations: [
+        destinations: const [
           NavigationDestination(
-            icon: FaIcon(FontAwesomeIcons.house),
-            selectedIcon: FaIcon(FontAwesomeIcons.house, color: Colors.white),
+            icon: FaIcon(FontAwesomeIcons.house, color: AppColors.mutedPlum),
+            selectedIcon: FaIcon(
+              FontAwesomeIcons.house,
+              color: AppColors.midnightPlum,
+            ),
             label: 'Inicio',
           ),
           NavigationDestination(
-            icon: FaIcon(FontAwesomeIcons.list),
-            selectedIcon: FaIcon(FontAwesomeIcons.list, color: Colors.white),
+            icon: FaIcon(FontAwesomeIcons.list, color: AppColors.mutedPlum),
+            selectedIcon: FaIcon(
+              FontAwesomeIcons.list,
+              color: AppColors.midnightPlum,
+            ),
             label: 'Movimientos',
           ),
           NavigationDestination(
-            icon: FaIcon(FontAwesomeIcons.moneyBills),
+            icon: FaIcon(
+              FontAwesomeIcons.moneyBills,
+              color: AppColors.mutedPlum,
+            ),
             selectedIcon: FaIcon(
               FontAwesomeIcons.moneyBills,
-              color: Colors.white,
+              color: AppColors.midnightPlum,
             ),
             label: 'Presupuesto',
           ),
           NavigationDestination(
-            icon: Icon(Icons.signal_cellular_alt),
-            selectedIcon: Icon(Icons.signal_cellular_alt, color: Colors.white),
+            icon: Icon(Icons.signal_cellular_alt, color: AppColors.mutedPlum),
+            selectedIcon: Icon(
+              Icons.signal_cellular_alt,
+              color: AppColors.midnightPlum,
+            ),
             label: 'Análisis',
           ),
           NavigationDestination(
-            icon: Icon(Icons.person),
-            selectedIcon: Icon(Icons.person, color: Colors.white),
+            icon: Icon(Icons.person, color: AppColors.mutedPlum),
+            selectedIcon: Icon(Icons.person, color: AppColors.midnightPlum),
             label: 'Perfil',
           ),
         ],

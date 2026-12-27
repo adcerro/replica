@@ -2,9 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import '../../../domain/entities/transaction.dart';
 import '../../../ui/controllers/user_controller.dart';
+import '../../theme/app_colors.dart';
 
 class TransactionListTile extends StatelessWidget {
-  final Color slateColor = const Color.fromARGB(150, 100, 116, 139);
+  final Color slateColor = AppColors.mutedPlum;
   final Transaction transaction;
   final VoidCallback? onDelete;
   final VoidCallback? onEdit;
@@ -17,23 +18,26 @@ class TransactionListTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final UserController userController = Get.find();
+    final bool isIncome = transaction.value >= 0;
+    final int? categoryColor = userController
+        .getLoggedUser()!
+        .categories[transaction.category]
+        ?.color;
+    final Color badgeColor = categoryColor != null
+        ? Color(categoryColor)
+        : (isIncome ? AppColors.mintSpark : AppColors.peachyCoral);
+
     return ListTile(
-      tileColor: Colors.white,
+      tileColor: AppColors.pureWhite,
       shape: RoundedRectangleBorder(
-        side: BorderSide(color: slateColor.withValues(alpha: 0.1)),
+        side: const BorderSide(color: AppColors.borderPlum),
         borderRadius: .circular(12),
       ),
       leading: Container(
         width: 40,
         height: 40,
         decoration: BoxDecoration(
-          color: Color(
-            userController
-                    .getLoggedUser()!
-                    .categories[transaction.category]
-                    ?.color ??
-                0xFF808080,
-          ).withValues(alpha: 0.5),
+          color: badgeColor.withValues(alpha: 0.35),
           borderRadius: .circular(12),
         ),
         alignment: .center,
@@ -43,24 +47,32 @@ class TransactionListTile extends StatelessWidget {
                   .categories[transaction.category]
                   ?.icon ??
               '❔',
-          style: TextStyle(fontSize: 20),
+          style: const TextStyle(fontSize: 20),
         ),
       ),
       title: Text(transaction.label),
       subtitle: Text(
         transaction.category.isEmpty ? 'Sin categoría' : transaction.category,
+        style: TextStyle(color: slateColor),
       ),
       trailing: Row(
         mainAxisSize: .min,
         children: [
           Text(
             transaction.value.abs().toString(),
-            style: TextTheme.of(
-              context,
-            ).bodyMedium?.copyWith(fontWeight: .bold),
+            style: TextTheme.of(context).bodyMedium?.copyWith(
+              fontWeight: .bold,
+              color: AppColors.midnightPlum,
+            ),
           ),
-          IconButton(onPressed: onEdit, icon: Icon(Icons.edit)),
-          IconButton(onPressed: onDelete, icon: Icon(Icons.delete)),
+          IconButton(
+            onPressed: onEdit,
+            icon: const Icon(Icons.edit, color: AppColors.mutedPlum),
+          ),
+          IconButton(
+            onPressed: onDelete,
+            icon: const Icon(Icons.delete, color: AppColors.peachyCoral),
+          ),
         ],
       ),
     );

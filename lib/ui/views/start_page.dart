@@ -6,6 +6,7 @@ import 'package:loggy/loggy.dart';
 import '../../../ui/controllers/transaction_controller.dart';
 import '../../../ui/controllers/user_controller.dart';
 import '../../../ui/widgets/custom_text_field.dart';
+import '../theme/app_colors.dart';
 import '../widgets/gradient_background.dart';
 
 class StartPage extends StatefulWidget {
@@ -23,7 +24,7 @@ class _StartPageState extends State<StartPage> {
     TextStyle? optionTextStyle = TextTheme.of(context).labelSmall?.copyWith(
       fontWeight: FontWeight.w600,
       fontSize: 13,
-      color: Colors.white.withValues(alpha: 0.7),
+      color: AppColors.cottonCloud.withValues(alpha: 0.8),
     );
     return AnimatedToggleSwitch<bool>.size(
       current: register,
@@ -32,8 +33,8 @@ class _StartPageState extends State<StartPage> {
       height: 60,
       style: ToggleStyle(
         borderColor: Colors.transparent,
-        backgroundColor: Colors.white.withValues(alpha: 0.08),
-        indicatorColor: Colors.white.withValues(alpha: 0.18),
+        backgroundColor: AppColors.cottonCloud.withValues(alpha: 0.08),
+        indicatorColor: AppColors.cottonCloud.withValues(alpha: 0.18),
         borderRadius: BorderRadius.circular(12),
         indicatorBorderRadius: BorderRadius.circular(12),
       ),
@@ -78,7 +79,7 @@ class _StartPageState extends State<StartPage> {
         '← Volver',
         style: TextTheme.of(
           context,
-        ).bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.65)),
+        ).bodySmall?.copyWith(color: AppColors.cottonCloud.withValues(alpha: 0.7)),
       ),
     );
   }
@@ -86,7 +87,7 @@ class _StartPageState extends State<StartPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFF0D6259),
+      backgroundColor: AppColors.midnightPlum,
       body: GradientBackground(
         child: Center(
           child: SizedBox(
@@ -107,15 +108,17 @@ class _StartPageState extends State<StartPage> {
 
   List<Widget> registerScreen(BuildContext context) {
     final underlinedStyle = TextStyle(
-      color: Colors.white.withValues(alpha: 0.85),
+      color: AppColors.cottonCloud.withValues(alpha: 0.85),
       decoration: TextDecoration.underline,
-      decorationColor: Colors.white,
+      decorationColor: AppColors.cottonCloud,
       decorationThickness: 2,
     );
     final buttonStyle = ElevatedButton.styleFrom(
       fixedSize: const Size(360, 50),
-      disabledBackgroundColor: Colors.white.withValues(alpha: 0.45),
-      disabledForegroundColor: Theme.of(context).primaryColor,
+      backgroundColor: AppColors.blushBerry,
+      foregroundColor: AppColors.midnightPlum,
+      disabledBackgroundColor: AppColors.cottonCloud.withValues(alpha: 0.35),
+      disabledForegroundColor: AppColors.midnightPlum.withValues(alpha: 0.7),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadiusGeometry.circular(16),
       ),
@@ -127,7 +130,7 @@ class _StartPageState extends State<StartPage> {
       Text(
         'Crea tu espacio',
         style: TextTheme.of(context).titleLarge?.copyWith(
-          color: Colors.white,
+          color: AppColors.cottonCloud,
           fontWeight: FontWeight.w700,
           fontSize: 26,
         ),
@@ -136,7 +139,7 @@ class _StartPageState extends State<StartPage> {
       Text(
         'Tu historial financiero, guardado y seguro',
         style: TextTheme.of(context).bodyLarge?.copyWith(
-          color: Colors.white.withValues(alpha: 0.75),
+          color: AppColors.cottonCloud.withValues(alpha: 0.75),
           fontSize: 13,
         ),
         textAlign: TextAlign.center,
@@ -154,9 +157,11 @@ class _StartPageState extends State<StartPage> {
             Row(
               children: [
                 Checkbox(
-                  activeColor: Colors.white.withValues(alpha: 0.2),
-                  checkColor: Colors.white.withValues(alpha: 0.8),
-                  side: BorderSide(color: Colors.white.withValues(alpha: 0.35)),
+                  activeColor: AppColors.blushBerry,
+                  checkColor: AppColors.midnightPlum,
+                  side: BorderSide(
+                    color: AppColors.cottonCloud.withValues(alpha: 0.4),
+                  ),
                   value: acceptTerms,
                   onChanged: (value) {
                     setState(() {
@@ -167,7 +172,7 @@ class _StartPageState extends State<StartPage> {
                 Expanded(
                   child: Text.rich(
                     style: TextTheme.of(context).bodySmall?.copyWith(
-                      color: Colors.white.withValues(alpha: 0.6),
+                      color: AppColors.cottonCloud.withValues(alpha: 0.65),
                     ),
                     TextSpan(
                       text: 'He leído y acepto la ',
@@ -206,14 +211,20 @@ class _StartPageState extends State<StartPage> {
               spacing: 10,
               children: [
                 Expanded(
-                  child: Divider(color: Colors.white.withValues(alpha: 0.15)),
+                  child: Divider(
+                    color: AppColors.cottonCloud.withValues(alpha: 0.15),
+                  ),
                 ),
                 Text(
                   'o',
-                  style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
+                  style: TextStyle(
+                    color: AppColors.cottonCloud.withValues(alpha: 0.65),
+                  ),
                 ),
                 Expanded(
-                  child: Divider(color: Colors.white.withValues(alpha: 0.15)),
+                  child: Divider(
+                    color: AppColors.cottonCloud.withValues(alpha: 0.15),
+                  ),
                 ),
               ],
             ),
@@ -245,14 +256,14 @@ class _StartPageState extends State<StartPage> {
               child: Text(
                 'Continuar sin cuenta',
                 style: TextTheme.of(context).bodySmall?.copyWith(
-                  color: Colors.white.withValues(alpha: 0.65),
+                  color: AppColors.cottonCloud.withValues(alpha: 0.7),
                 ),
               ),
             ),
             Text(
               'Solo se guarda en este dispositivo',
               style: TextTheme.of(context).bodySmall?.copyWith(
-                color: Colors.white.withValues(alpha: 0.42),
+                color: AppColors.cottonCloud.withValues(alpha: 0.5),
                 fontSize: 10,
               ),
             ),
@@ -266,8 +277,10 @@ class _StartPageState extends State<StartPage> {
   List<Widget> loginScreen(BuildContext context) {
     final buttonStyle = ElevatedButton.styleFrom(
       fixedSize: const Size(360, 50),
-      disabledBackgroundColor: Colors.white.withValues(alpha: 0.45),
-      disabledForegroundColor: Theme.of(context).primaryColor,
+      backgroundColor: AppColors.blushBerry,
+      foregroundColor: AppColors.midnightPlum,
+      disabledBackgroundColor: AppColors.cottonCloud.withValues(alpha: 0.35),
+      disabledForegroundColor: AppColors.midnightPlum.withValues(alpha: 0.7),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadiusGeometry.circular(16),
       ),
@@ -276,16 +289,16 @@ class _StartPageState extends State<StartPage> {
       ).labelLarge?.copyWith(fontWeight: FontWeight(700), fontSize: 16),
     );
     final underlinedStyle = TextStyle(
-      color: Colors.white.withValues(alpha: 0.38),
+      color: AppColors.cottonCloud.withValues(alpha: 0.55),
       decoration: TextDecoration.underline,
-      decorationColor: Colors.white.withValues(alpha: 0.38),
+      decorationColor: AppColors.cottonCloud.withValues(alpha: 0.55),
       decorationThickness: 2,
     );
     return [
       Text(
         'Bienvenido de vuelta',
         style: TextTheme.of(context).titleLarge?.copyWith(
-          color: Colors.white,
+          color: AppColors.cottonCloud,
           fontWeight: FontWeight.w700,
           fontSize: 26,
         ),
@@ -294,7 +307,7 @@ class _StartPageState extends State<StartPage> {
       Text(
         'Ingresa para ver tus finanzas',
         style: TextTheme.of(context).bodyLarge?.copyWith(
-          color: Colors.white.withValues(alpha: 0.75),
+          color: AppColors.cottonCloud.withValues(alpha: 0.75),
           fontSize: 13,
         ),
         textAlign: TextAlign.center,
@@ -335,8 +348,8 @@ class _StartPageState extends State<StartPage> {
                 '¿Olvidaste tu contraseña?',
                 style: TextTheme.of(context).bodySmall?.copyWith(
                   decoration: TextDecoration.underline,
-                  decorationColor: Colors.white.withValues(alpha: 0.45),
-                  color: Colors.white.withValues(alpha: 0.7),
+                  decorationColor: AppColors.cottonCloud.withValues(alpha: 0.5),
+                  color: AppColors.cottonCloud.withValues(alpha: 0.75),
                 ),
               ),
             ),
@@ -344,14 +357,20 @@ class _StartPageState extends State<StartPage> {
               spacing: 10,
               children: [
                 Expanded(
-                  child: Divider(color: Colors.white.withValues(alpha: 0.15)),
+                  child: Divider(
+                    color: AppColors.cottonCloud.withValues(alpha: 0.15),
+                  ),
                 ),
                 Text(
                   'o',
-                  style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
+                  style: TextStyle(
+                    color: AppColors.cottonCloud.withValues(alpha: 0.65),
+                  ),
                 ),
                 Expanded(
-                  child: Divider(color: Colors.white.withValues(alpha: 0.15)),
+                  child: Divider(
+                    color: AppColors.cottonCloud.withValues(alpha: 0.15),
+                  ),
                 ),
               ],
             ),
@@ -380,14 +399,14 @@ class _StartPageState extends State<StartPage> {
               child: Text(
                 'Continuar sin cuenta',
                 style: TextTheme.of(context).bodySmall?.copyWith(
-                  color: Colors.white.withValues(alpha: 0.65),
+                  color: AppColors.cottonCloud.withValues(alpha: 0.7),
                 ),
               ),
             ),
             Text(
               'Solo se guarda en este dispositivo',
               style: TextTheme.of(context).bodySmall?.copyWith(
-                color: Colors.white.withValues(alpha: 0.42),
+                color: AppColors.cottonCloud.withValues(alpha: 0.5),
                 fontSize: 10,
               ),
             ),
@@ -398,7 +417,7 @@ class _StartPageState extends State<StartPage> {
       Text.rich(
         textAlign: TextAlign.center,
         style: TextTheme.of(context).bodySmall?.copyWith(
-          color: Colors.white.withValues(alpha: 0.38),
+          color: AppColors.cottonCloud.withValues(alpha: 0.5),
           fontSize: 10,
         ),
         TextSpan(

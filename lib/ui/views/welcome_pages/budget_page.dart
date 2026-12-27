@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:loggy/loggy.dart';
 import '../../../ui/widgets/custom_text_field.dart';
+import '../../theme/app_colors.dart';
 import '../../widgets/gradient_background.dart';
 
 class BudgetPage extends StatelessWidget {
@@ -12,7 +13,7 @@ class BudgetPage extends StatelessWidget {
     double income = Get.arguments['income'];
     final budgetFieldController = TextEditingController();
     return Scaffold(
-      backgroundColor: Color(0xFF0D6259),
+      backgroundColor: AppColors.midnightPlum,
       body: GradientBackground(
         child: Center(
           child: SizedBox(
@@ -24,11 +25,11 @@ class BudgetPage extends StatelessWidget {
                 Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.white),
+                    border: Border.all(color: AppColors.cottonCloud),
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.bar_chart_rounded,
-                    color: Colors.white,
+                    color: AppColors.cottonCloud,
                     size: 70,
                   ),
                 ),
@@ -36,21 +37,21 @@ class BudgetPage extends StatelessWidget {
                 Text(
                   'Intranquilo',
                   style: TextTheme.of(context).titleLarge?.copyWith(
-                    color: Colors.white,
+                    color: AppColors.cottonCloud,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
                   'Finanzas personales sin estrés',
-                  style: TextTheme.of(
-                    context,
-                  ).labelLarge?.copyWith(color: Colors.white70),
+                  style: TextTheme.of(context).labelLarge?.copyWith(
+                    color: AppColors.cottonCloud.withValues(alpha: 0.75),
+                  ),
                 ),
                 const SizedBox(height: 20),
                 Text(
                   '¿Cuánto planeas gastar este mes?',
                   style: TextTheme.of(context).labelLarge?.copyWith(
-                    color: Colors.white.withValues(alpha: 0.85),
+                    color: AppColors.cottonCloud.withValues(alpha: 0.85),
                   ),
                 ),
                 Padding(
@@ -68,6 +69,8 @@ class BudgetPage extends StatelessWidget {
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     fixedSize: const Size(320, 56),
+                    backgroundColor: AppColors.blushBerry,
+                    foregroundColor: AppColors.midnightPlum,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadiusGeometry.circular(12),
                     ),
@@ -87,7 +90,7 @@ class BudgetPage extends StatelessWidget {
                       },
                     );
                   },
-                  child: Text('Continuar →'),
+                  child: const Text('Continuar →'),
                 ),
                 const SizedBox(height: 10),
                 TextButton(
@@ -101,7 +104,7 @@ class BudgetPage extends StatelessWidget {
                   child: Text(
                     'Continuar sin presupuesto',
                     style: TextTheme.of(context).bodyMedium?.copyWith(
-                      color: Colors.white.withValues(alpha: 0.8),
+                      color: AppColors.cottonCloud.withValues(alpha: 0.8),
                     ),
                   ),
                 ),
@@ -112,7 +115,7 @@ class BudgetPage extends StatelessWidget {
                   child: Text(
                     '← Volver',
                     style: TextTheme.of(context).bodyMedium?.copyWith(
-                      color: Colors.white.withValues(alpha: 0.8),
+                      color: AppColors.cottonCloud.withValues(alpha: 0.8),
                     ),
                   ),
                 ),

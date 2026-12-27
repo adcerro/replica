@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../ui/widgets/u_info_page_widgets/custom_expansion_tile.dart';
+import '../../theme/app_colors.dart';
 
 class ProfileExpansionTile extends CustomExpansionTile {
   final String userName;
@@ -33,11 +34,11 @@ class ProfileExpansionTile extends CustomExpansionTile {
     ).labelMedium?.copyWith(color: super.slateColor, fontWeight: .bold);
     InputDecoration fieldDecoration = InputDecoration(
       enabledBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: super.slateColor),
+        borderSide: const BorderSide(color: AppColors.borderPlum),
         borderRadius: .circular(12),
       ),
       focusedBorder: OutlineInputBorder(
-        borderSide: BorderSide(color: super.slateColor.withValues(alpha: 1)),
+        borderSide: const BorderSide(color: AppColors.blushBerry, width: 1.5),
         borderRadius: .circular(12),
       ),
     );
@@ -50,12 +51,12 @@ class ProfileExpansionTile extends CustomExpansionTile {
             ? const SizedBox()
             : TextButton(
                 style: TextButton.styleFrom(
-                  backgroundColor: Theme.of(context).primaryColor,
-                  foregroundColor: Colors.white,
+                  backgroundColor: AppColors.blushBerry,
+                  foregroundColor: AppColors.midnightPlum,
                   shape: RoundedRectangleBorder(borderRadius: .circular(12)),
                 ),
                 onPressed: onEditClicked,
-                child: Text('✏️ Editar'),
+                child: const Text('✏️ Editar'),
               ),
         const SizedBox(height: 10),
         Text('NOMBRE', style: labelStyle),
@@ -116,8 +117,8 @@ class ProfileExpansionTile extends CustomExpansionTile {
                   Expanded(
                     child: TextButton(
                       style: TextButton.styleFrom(
-                        foregroundColor: Colors.white,
-                        backgroundColor: Theme.of(context).primaryColor,
+                        foregroundColor: AppColors.midnightPlum,
+                        backgroundColor: AppColors.blushBerry,
                         textStyle: TextTheme.of(
                           context,
                         ).labelMedium?.copyWith(fontWeight: .bold),

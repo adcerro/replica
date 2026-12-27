@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../theme/app_colors.dart';
 
 class CustomCard extends StatelessWidget {
   final Text title;
@@ -16,10 +17,10 @@ class CustomCard extends StatelessWidget {
     return Card(
       elevation: 0,
       shape: RoundedRectangleBorder(
-        side: BorderSide(color: Color.fromRGBO(255, 255, 255, 0.1)),
+        side: BorderSide(color: AppColors.cottonCloud.withValues(alpha: 0.12)),
         borderRadius: BorderRadius.circular(14),
       ),
-      color: Color.fromRGBO(255, 255, 255, 0.08),
+      color: AppColors.twilightPlum.withValues(alpha: 0.55),
       child: Padding(
         padding: EdgeInsetsGeometry.all(16),
         child: Row(

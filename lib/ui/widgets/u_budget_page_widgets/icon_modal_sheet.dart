@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import '../../theme/app_colors.dart';
 
 final Map<String, List<String>> icons = {
   'Hogar': ['🏠', '🏡', '🛋️', '🪴', '🔧', '💡', '🚰', '🧹'],
@@ -13,7 +14,7 @@ final Map<String, List<String>> icons = {
 
 class IconModalSheet extends StatelessWidget {
   const IconModalSheet({super.key, required this.onSelectedIcon});
-  final Color slateColor = const Color.fromARGB(150, 100, 116, 139);
+  final Color slateColor = AppColors.mutedPlum;
   final ValueSetter<String> onSelectedIcon;
   @override
   Widget build(BuildContext context) {

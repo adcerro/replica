@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import '../../../ui/controllers/user_controller.dart';
+import '../../theme/app_colors.dart';
 import '../../widgets/gradient_background.dart';
 
 class ConfirmationPage extends StatelessWidget {
@@ -13,18 +14,18 @@ class ConfirmationPage extends StatelessWidget {
   ) {
     TextStyle? leftStyle = TextTheme.of(
       context,
-    ).bodySmall?.copyWith(color: Colors.white70);
+    ).bodySmall?.copyWith(color: AppColors.cottonCloud.withValues(alpha: 0.75));
     TextStyle? rightStyle = TextTheme.of(
       context,
-    ).bodyLarge?.copyWith(color: Colors.white);
+    ).bodyLarge?.copyWith(color: AppColors.cottonCloud);
 
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        color: Colors.white10,
+        color: AppColors.twilightPlum.withValues(alpha: 0.65),
         border: Border.all(width: 15, color: Colors.transparent),
       ),
-      margin: EdgeInsets.only(top: 20, bottom: 20),
+      margin: const EdgeInsets.only(top: 20, bottom: 20),
       child: Row(
         mainAxisAlignment: .spaceBetween,
         spacing: 10,
@@ -58,7 +59,7 @@ class ConfirmationPage extends StatelessWidget {
     double budget = Get.arguments['budget'];
     UserController userController = Get.find();
     return Scaffold(
-      backgroundColor: Theme.of(context).primaryColor,
+      backgroundColor: AppColors.midnightPlum,
       body: GradientBackground(
         child: Center(
           child: SizedBox(
@@ -70,11 +71,11 @@ class ConfirmationPage extends StatelessWidget {
                 Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.white),
+                    border: Border.all(color: AppColors.cottonCloud),
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.bar_chart_rounded,
-                    color: Colors.white,
+                    color: AppColors.cottonCloud,
                     size: 70,
                   ),
                 ),
@@ -82,33 +83,35 @@ class ConfirmationPage extends StatelessWidget {
                 Text(
                   'Intranquilo',
                   style: TextTheme.of(context).titleLarge?.copyWith(
-                    color: Colors.white,
+                    color: AppColors.cottonCloud,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
                   'Finanzas personales sin estrés',
-                  style: TextTheme.of(
-                    context,
-                  ).labelLarge?.copyWith(color: Colors.white70),
+                  style: TextTheme.of(context).labelLarge?.copyWith(
+                    color: AppColors.cottonCloud.withValues(alpha: 0.75),
+                  ),
                 ),
                 const SizedBox(height: 20),
                 Text(
                   'Revisar configuración',
                   style: TextTheme.of(context).labelLarge?.copyWith(
-                    color: Colors.white.withValues(alpha: 0.85),
+                    color: AppColors.cottonCloud.withValues(alpha: 0.85),
                   ),
                 ),
                 Text(
                   'Verifica que todo sea correcto antes de empezar',
                   style: TextTheme.of(context).bodySmall?.copyWith(
-                    color: Colors.white.withValues(alpha: 0.75),
+                    color: AppColors.cottonCloud.withValues(alpha: 0.75),
                   ),
                 ),
                 confirmationContainer(context, income, budget),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     fixedSize: const Size(320, 56),
+                    backgroundColor: AppColors.blushBerry,
+                    foregroundColor: AppColors.midnightPlum,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadiusGeometry.circular(12),
                     ),
@@ -125,7 +128,7 @@ class ConfirmationPage extends StatelessWidget {
                     }
                     Get.offAllNamed('/user');
                   },
-                  child: Text('Confirmar y empezar ✓'),
+                  child: const Text('Confirmar y empezar ✓'),
                 ),
                 const SizedBox(height: 10),
                 TextButton(
@@ -135,7 +138,7 @@ class ConfirmationPage extends StatelessWidget {
                   child: Text(
                     '← Volver',
                     style: TextTheme.of(context).bodyMedium?.copyWith(
-                      color: Colors.white.withValues(alpha: 0.8),
+                      color: AppColors.cottonCloud.withValues(alpha: 0.8),
                     ),
                   ),
                 ),

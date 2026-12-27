@@ -4,9 +4,9 @@ import '../../../ui/controllers/transaction_controller.dart';
 
 import '../../domain/entities/user.dart';
 import '../controllers/user_controller.dart';
+import '../theme/app_colors.dart';
 
 class UserInsightPage extends StatelessWidget {
-  final Color slateColor = Color.fromARGB(150, 100, 116, 139);
   final UserController _userController = Get.find();
   final TransactionController _transactionController = Get.find();
 
@@ -17,7 +17,7 @@ class UserInsightPage extends StatelessWidget {
     return CustomScrollView(
       slivers: [
         SliverAppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: AppColors.cottonCloud,
           collapsedHeight: 120,
           flexibleSpace: Container(
             margin: .all(15),
@@ -27,13 +27,14 @@ class UserInsightPage extends StatelessWidget {
                 text: 'INSIGHTS\n',
                 style: TextTheme.of(
                   context,
-                ).labelLarge?.copyWith(color: slateColor),
+                ).labelLarge?.copyWith(color: AppColors.mutedPlum),
                 children: [
                   TextSpan(
                     text: 'Análisis',
-                    style: TextTheme.of(
-                      context,
-                    ).headlineLarge?.copyWith(fontWeight: .bold),
+                    style: TextTheme.of(context).headlineLarge?.copyWith(
+                      fontWeight: .bold,
+                      color: AppColors.midnightPlum,
+                    ),
                   ),
                 ],
               ),
@@ -59,11 +60,11 @@ class UserInsightPage extends StatelessWidget {
               return SliverToBoxAdapter(
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.pureWhite,
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: kElevationToShadow[1],
                   ),
-                  margin: EdgeInsets.all(15),
+                  margin: const EdgeInsets.all(15),
                   height: MediaQuery.sizeOf(context).height / 4,
                   child: Column(
                     mainAxisAlignment: .center,
@@ -71,10 +72,10 @@ class UserInsightPage extends StatelessWidget {
                     children: [
                       Container(
                         decoration: BoxDecoration(
-                          color: Theme.of(context).primaryColor,
+                          color: AppColors.honeyStarlight,
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        padding: EdgeInsets.all(10),
+                        padding: const EdgeInsets.all(10),
                         child: Text(
                           '📊',
                           style: TextTheme.of(context).headlineSmall,
@@ -84,7 +85,7 @@ class UserInsightPage extends StatelessWidget {
                         'Registra gastos para ver tus análisis',
                         style: TextTheme.of(
                           context,
-                        ).labelLarge?.copyWith(color: slateColor),
+                        ).labelLarge?.copyWith(color: AppColors.mutedPlum),
                       ),
                     ],
                   ),

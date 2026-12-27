@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../../../ui/controllers/transaction_controller.dart';
 import '../../../ui/controllers/user_controller.dart';
+import '../theme/app_colors.dart';
 import '../widgets/gradient_background.dart';
 import '../../../ui/widgets/category_card.dart';
 
@@ -54,7 +55,7 @@ class _UserMainPageState extends State<UserMainPage> {
       Get.offAllNamed('/start');
     }
     TextStyle? littleTextStyle = TextTheme.of(context).bodyMedium
-        ?.copyWith(color: Colors.white.withValues(alpha: 0.8));
+        ?.copyWith(color: AppColors.cottonCloud.withValues(alpha: 0.85));
     double spentFraction =
         _transactionController
             .getMonthTotal(month: DateTime.now().month)
@@ -91,12 +92,16 @@ class _UserMainPageState extends State<UserMainPage> {
               Spacer(),
               PopupMenuButton(
                 style: IconButton.styleFrom(
-                  foregroundColor: Colors.white,
-                  backgroundColor: Colors.white24,
+                  foregroundColor: AppColors.cottonCloud,
+                  backgroundColor: AppColors.cottonCloud.withValues(
+                    alpha: 0.16,
+                  ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  side: BorderSide(color: Colors.white24),
+                  side: BorderSide(
+                    color: AppColors.cottonCloud.withValues(alpha: 0.24),
+                  ),
                 ),
                 icon: Icon(Icons.menu),
                 itemBuilder: (context) {
@@ -133,8 +138,10 @@ class _UserMainPageState extends State<UserMainPage> {
                     Text(statusMessage, style: littleTextStyle),
                     Text(
                       hideNumbers ? '****' : '\$ $remainingBudget',
-                      style: TextTheme.of(context).displayLarge
-                          ?.copyWith(fontWeight: .bold, color: Colors.white),
+                      style: TextTheme.of(context).displayLarge?.copyWith(
+                        fontWeight: .bold,
+                        color: AppColors.cottonCloud,
+                      ),
                     ),
                     Text(
                       'Disponible para gastar de tu presupuesto',
@@ -143,11 +150,13 @@ class _UserMainPageState extends State<UserMainPage> {
                     LinearProgressIndicator(
                       value: spentFraction,
                       minHeight: 15,
-                      backgroundColor: Colors.white.withValues(alpha: 0.15),
+                      backgroundColor: AppColors.cottonCloud.withValues(
+                        alpha: 0.18,
+                      ),
                       color: switch (bgColor) {
-                        .danger => Color(0xFFF87171),
-                        .warning => Color(0xFFF0C040),
-                        _ => Theme.of(context).primaryColorLight,
+                        .danger => AppColors.peachyCoral,
+                        .warning => AppColors.honeyStarlight,
+                        _ => AppColors.mintSpark,
                       },
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -167,14 +176,14 @@ class _UserMainPageState extends State<UserMainPage> {
                 width: 5,
                 margin: EdgeInsets.symmetric(horizontal: 5),
                 decoration: BoxDecoration(
-                  color: Theme.of(context).primaryColor,
+                  color: AppColors.blushBerry,
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
               Text(
                 'Bolsillos',
                 style: TextTheme.of(context).labelLarge?.copyWith(
-                  color: Color.fromARGB(150, 100, 116, 139),
+                  color: AppColors.mutedPlum,
                   fontWeight: .bold,
                 ),
               ),
@@ -183,17 +192,17 @@ class _UserMainPageState extends State<UserMainPage> {
         ),
         SliverToBoxAdapter(
           child: Container(
-            margin: EdgeInsets.symmetric(horizontal: 5, vertical: 10),
-            padding: EdgeInsets.all(15),
+            margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+            padding: const EdgeInsets.all(15),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.pureWhite,
               borderRadius: BorderRadius.circular(12),
               boxShadow: kElevationToShadow[1],
             ),
             child: Column(
               children: [
                 CategoryCard(
-                  foregroundColor: Colors.blue,
+                  foregroundColor: AppColors.blushBerry,
                   emojiIcon: '🎮',
                   title: 'Recreación',
                   spent: 0,

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import '../../../ui/widgets/custom_card.dart';
+import '../../theme/app_colors.dart';
 import '../../widgets/gradient_background.dart';
 
 class WelcomeInfoPage extends StatelessWidget {
@@ -9,16 +10,16 @@ class WelcomeInfoPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final cardLeadingStyle = TextTheme.of(context).displaySmall;
     final cardTitleStyle = TextTheme.of(context).titleMedium?.copyWith(
-      color: Colors.white,
+      color: AppColors.cottonCloud,
       fontWeight: FontWeight(600),
       fontSize: 14,
     );
     final cardSubtitleStyle = TextTheme.of(context).bodySmall?.copyWith(
-      color: Colors.white.withValues(alpha: 0.75),
+      color: AppColors.cottonCloud.withValues(alpha: 0.75),
       fontSize: 12,
     );
     return Scaffold(
-      backgroundColor: Color(0xFF0D6259),
+      backgroundColor: AppColors.midnightPlum,
       body: GradientBackground(
         child: Center(
           child: SizedBox(
@@ -31,7 +32,7 @@ class WelcomeInfoPage extends StatelessWidget {
                 Text(
                   'Lo que vas a lograr',
                   style: TextTheme.of(context).displayLarge?.copyWith(
-                    color: Colors.white,
+                    color: AppColors.cottonCloud,
                     fontSize: 28,
                     fontWeight: FontWeight(700),
                   ),
@@ -40,12 +41,12 @@ class WelcomeInfoPage extends StatelessWidget {
                 Text(
                   'Simple, seguro y solo tuyo',
                   style: TextTheme.of(context).labelSmall?.copyWith(
-                    color: Colors.white.withValues(alpha: 0.75),
+                    color: AppColors.cottonCloud.withValues(alpha: 0.75),
                     fontSize: 14,
                   ),
                   textAlign: TextAlign.center,
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 CustomCard(
                   leading: Text('🔒', style: cardLeadingStyle),
                   title: Text('Tus datos, protegidos', style: cardTitleStyle),
@@ -71,10 +72,12 @@ class WelcomeInfoPage extends StatelessWidget {
                     style: cardSubtitleStyle,
                   ),
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    fixedSize: Size(360, 50),
+                    fixedSize: const Size(360, 50),
+                    backgroundColor: AppColors.blushBerry,
+                    foregroundColor: AppColors.midnightPlum,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadiusGeometry.circular(10),
                     ),
@@ -86,17 +89,19 @@ class WelcomeInfoPage extends StatelessWidget {
                   onPressed: () {
                     Get.toNamed('/start', arguments: {'register': true});
                   },
-                  child: Text('Crear mi cuenta →'),
+                  child: const Text('Crear mi cuenta →'),
                 ),
                 TextButton(
-                  style: TextButton.styleFrom(foregroundColor: Colors.white),
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.cottonCloud,
+                  ),
                   onPressed: () {
                     Get.toNamed('/start', arguments: {'register': false});
                   },
                   child: Text(
                     'Ya tengo cuenta',
                     style: TextTheme.of(context).bodySmall?.copyWith(
-                      color: Colors.white.withValues(alpha: 0.6),
+                      color: AppColors.cottonCloud.withValues(alpha: 0.7),
                       fontSize: 14,
                     ),
                   ),

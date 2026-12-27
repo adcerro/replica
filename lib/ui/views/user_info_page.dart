@@ -8,6 +8,7 @@ import '../../../ui/widgets/u_info_page_widgets/security_expansion_tile.dart';
 import '../../../ui/widgets/u_info_page_widgets/settings_expansion_tile.dart';
 
 import '../../domain/entities/user.dart';
+import '../theme/app_colors.dart';
 import '../widgets/gradient_background.dart';
 import '../widgets/u_info_page_widgets/picture_expansion_tile.dart';
 
@@ -19,7 +20,6 @@ class UserInfoPage extends StatefulWidget {
 
 class _UserInfoPageState extends State<UserInfoPage> {
   final UserController _userController = Get.find();
-  final Color slateColor = const Color.fromARGB(150, 100, 116, 139);
   bool editUser = false;
   @override
   Widget build(BuildContext context) {
@@ -39,30 +39,36 @@ class _UserInfoPageState extends State<UserInfoPage> {
                   Container(
                     foregroundDecoration: ShapeDecoration(
                       shape: CircleBorder(
-                        side: BorderSide(width: 3, color: Colors.white70),
+                        side: BorderSide(
+                          width: 3,
+                          color: AppColors.cottonCloud.withValues(alpha: 0.7),
+                        ),
                       ),
                     ),
                     decoration: ShapeDecoration(
                       shape: CircleBorder(
-                        side: BorderSide(width: 3, color: Colors.white70),
+                        side: BorderSide(
+                          width: 3,
+                          color: AppColors.cottonCloud.withValues(alpha: 0.7),
+                        ),
                       ),
                     ),
                     clipBehavior: .antiAlias,
                     child: Image.asset('assets/intranquilo.jpeg', height: 50),
                   ),
-                  SizedBox(height: 10),
+                  const SizedBox(height: 10),
                   Text(
                     user!.name!.capitalize ?? '',
                     style: TextTheme.of(context).titleMedium?.copyWith(
-                      color: Colors.white,
+                      color: AppColors.cottonCloud,
                       fontWeight: .bold,
                     ),
                   ),
                   Text(
                     user.email,
-                    style: TextTheme.of(
-                      context,
-                    ).titleSmall?.copyWith(color: Colors.white70),
+                    style: TextTheme.of(context).titleSmall?.copyWith(
+                      color: AppColors.cottonCloud.withValues(alpha: 0.75),
+                    ),
                   ),
                 ],
               ),
@@ -97,8 +103,8 @@ class _UserInfoPageState extends State<UserInfoPage> {
             padding: .all(10),
             child: TextButton(
               style: TextButton.styleFrom(
-                backgroundColor: Colors.red,
-                foregroundColor: Colors.white,
+                backgroundColor: AppColors.peachyCoral,
+                foregroundColor: AppColors.midnightPlum,
                 shape: RoundedRectangleBorder(borderRadius: .circular(12)),
               ),
 
