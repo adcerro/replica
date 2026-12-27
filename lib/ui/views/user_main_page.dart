@@ -182,10 +182,8 @@ class _UserMainPageState extends State<UserMainPage> {
               ),
               Text(
                 'Bolsillos',
-                style: TextTheme.of(context).labelLarge?.copyWith(
-                  color: AppColors.mutedPlum,
-                  fontWeight: .bold,
-                ),
+                style: TextTheme.of(context).labelLarge
+                    ?.copyWith(color: AppColors.mutedCloud, fontWeight: .bold),
               ),
             ],
           ),
@@ -195,9 +193,9 @@ class _UserMainPageState extends State<UserMainPage> {
             margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
             padding: const EdgeInsets.all(15),
             decoration: BoxDecoration(
-              color: AppColors.pureWhite,
+              color: AppColors.twilightPlum,
               borderRadius: BorderRadius.circular(12),
-              boxShadow: kElevationToShadow[1],
+              border: Border.all(color: AppColors.borderCloud),
             ),
             child: Column(
               children: [
@@ -207,7 +205,7 @@ class _UserMainPageState extends State<UserMainPage> {
                   title: 'Recreación',
                   spent: 0,
                   budget: 0,
-                  hideAmmounts: hideNumbers,
+                  hideAmounts: hideNumbers,
                 ),
               ],
             ),

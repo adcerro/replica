@@ -14,7 +14,7 @@ final Map<String, List<String>> icons = {
 
 class IconModalSheet extends StatelessWidget {
   const IconModalSheet({super.key, required this.onSelectedIcon});
-  final Color slateColor = AppColors.mutedPlum;
+  final Color slateColor = AppColors.mutedCloud;
   final ValueSetter<String> onSelectedIcon;
   @override
   Widget build(BuildContext context) {

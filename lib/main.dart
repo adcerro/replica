@@ -16,6 +16,7 @@ import 'package:intranquilo/domain/repositories/i_user_repository.dart';
 import 'package:intranquilo/hive/hive_registrar.g.dart';
 import 'package:intranquilo/ui/controllers/transaction_controller.dart';
 import 'package:intranquilo/ui/controllers/user_controller.dart';
+import 'package:intranquilo/ui/theme/app_colors.dart';
 import 'package:intranquilo/ui/theme/app_theme.dart';
 import 'package:intranquilo/ui/views/welcome_pages/budget_page.dart';
 import 'package:intranquilo/ui/views/welcome_pages/confirmation_page.dart';
@@ -42,6 +43,15 @@ void main() async {
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.light,
+      statusBarBrightness: Brightness.dark,
+      systemNavigationBarColor: AppColors.twilightPlum,
+      systemNavigationBarIconBrightness: Brightness.light,
+    ),
+  );
   //Users
   Get.put<IUserLocalDataSource>(UserLocalDataSource());
   Get.put<IUserRepository>(UserRepository(userLocalDataSource: Get.find()));
@@ -67,7 +77,11 @@ class MyApp extends StatelessWidget {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       debugShowCheckedModeBanner: false,
       title: 'Intranquilo',
-      themeMode: .light,
+      themeMode: .dark,
+      builder: (context, child) => Theme(
+        data: AppTheme.dark,
+        child: child ?? const SizedBox.shrink(),
+      ),
       initialRoute: '/',
       getPages: [
         GetPage(name: '/', page: () => WelcomePage()),

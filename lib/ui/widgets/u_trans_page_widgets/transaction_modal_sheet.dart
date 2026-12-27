@@ -52,9 +52,9 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final Color slateColor = AppColors.mutedPlum;
+    final Color slateColor = AppColors.mutedCloud;
     final enabledBorder = OutlineInputBorder(
-      borderSide: const BorderSide(color: AppColors.borderPlum),
+      borderSide: const BorderSide(color: AppColors.borderCloud),
       borderRadius: BorderRadius.circular(12),
     );
     final focusedBorder = OutlineInputBorder(
@@ -64,6 +64,7 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
     bool isEdit = widget.baseTransaction != null;
     return Container(
       padding: const EdgeInsets.all(10),
+      color: AppColors.twilightPlum,
       child: DefaultTabController(
         length: 2,
         child: Column(
@@ -83,13 +84,18 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
               children: [
                 Text(
                   isEdit ? 'Editar gasto' : 'Nuevo gasto',
-                  style: TextTheme.of(context).headlineSmall
-                      ?.copyWith(fontWeight: .bold),
+                  style: TextTheme.of(context).headlineSmall?.copyWith(
+                    fontWeight: .bold,
+                    color: AppColors.cottonCloud,
+                  ),
                   textAlign: .start,
                 ),
                 IconButton(
+                  style: IconButton.styleFrom(
+                    foregroundColor: AppColors.mutedCloud,
+                  ),
                   onPressed: () => Get.back(),
-                  icon: Icon(Icons.close_sharp),
+                  icon: const Icon(Icons.close_sharp),
                 ),
               ],
             ),
@@ -98,6 +104,7 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
               children: [
                 TextField(
                   controller: transactionTextController,
+                  style: const TextStyle(color: AppColors.cottonCloud),
                   decoration: InputDecoration(
                     focusedBorder: focusedBorder,
                     enabledBorder: enabledBorder,
@@ -107,22 +114,22 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
                     hintStyle: TextTheme.of(context).bodyMedium
                         ?.copyWith(color: slateColor),
                     filled: true,
-                    fillColor: AppColors.surfaceTint,
-                    focusColor: AppColors.pureWhite,
+                    fillColor: AppColors.raisedPlum,
+                    focusColor: AppColors.raisedPlum,
                   ),
                   maxLines: 2,
                 ),
                 Container(
-                  margin: EdgeInsets.only(right: 5, bottom: 5),
+                  margin: const EdgeInsets.only(right: 5, bottom: 5),
                   child: IconButton(
                     style: IconButton.styleFrom(
-                      backgroundColor: slateColor.withValues(alpha: 0.1),
+                      backgroundColor: AppColors.softCloudTint,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadiusGeometry.circular(12),
                       ),
                     ),
                     onPressed: () {},
-                    icon: Text('🎤'),
+                    icon: const Text('🎤'),
                   ),
                 ),
               ],
@@ -130,8 +137,8 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
 
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: slateColor.withValues(alpha: .05),
-                foregroundColor: slateColor,
+                backgroundColor: AppColors.raisedPlum,
+                foregroundColor: AppColors.cottonCloud,
                 fixedSize: Size(.maxFinite, 40),
                 shadowColor: Colors.transparent,
                 shape: RoundedRectangleBorder(
@@ -188,7 +195,7 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
               ),
               labelPadding: const EdgeInsets.symmetric(horizontal: 10),
               labelColor: AppColors.midnightPlum,
-              unselectedLabelColor: AppColors.mutedPlum,
+              unselectedLabelColor: AppColors.mutedCloud,
               labelStyle: TextTheme.of(context).labelLarge
                   ?.copyWith(fontWeight: .bold),
               tabs: [
@@ -199,11 +206,11 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
                     alignment: .center,
                     decoration: BoxDecoration(
                       color: !incomeLabelBackground
-                          ? slateColor.withValues(alpha: 0.1)
+                          ? AppColors.raisedPlum
                           : null,
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: Text('💳 Gasto'),
+                    child: const Text('💳 Gasto'),
                   ),
                 ),
                 Tab(
@@ -213,11 +220,11 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
                     alignment: .center,
                     decoration: BoxDecoration(
                       color: incomeLabelBackground
-                          ? slateColor.withValues(alpha: 0.1)
+                          ? AppColors.raisedPlum
                           : null,
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: Text('💚 Ingreso'),
+                    child: const Text('💚 Ingreso'),
                   ),
                 ),
               ],
@@ -236,12 +243,12 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
                             ? widget.baseTransaction!.category
                             : 'Categoria (Opcional)',
                         textStyle: TextTheme.of(context).bodySmall
-                            ?.copyWith(color: slateColor),
+                            ?.copyWith(color: AppColors.cottonCloud),
                         inputDecorationTheme: InputDecorationTheme(
                           enabledBorder: enabledBorder,
                           focusedBorder: focusedBorder,
                           filled: true,
-                          fillColor: slateColor.withValues(alpha: 0.1),
+                          fillColor: AppColors.raisedPlum,
                           hintStyle: TextTheme.of(context).bodySmall
                               ?.copyWith(color: slateColor),
                         ),

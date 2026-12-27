@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../theme/app_colors.dart';
 
 class CategoryCard extends StatelessWidget {
@@ -8,7 +9,7 @@ class CategoryCard extends StatelessWidget {
   final double spent;
   final double budget;
 
-  final bool hideAmmounts;
+  final bool hideAmounts;
   const CategoryCard({
     super.key,
     required this.foregroundColor,
@@ -17,7 +18,7 @@ class CategoryCard extends StatelessWidget {
     required this.spent,
     required this.budget,
 
-    this.hideAmmounts = false,
+    this.hideAmounts = false,
   });
 
   @override
@@ -25,10 +26,14 @@ class CategoryCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: AppColors.pureWhite,
-        border: .fromLTRB(top: BorderSide(width: 2, color: foregroundColor)),
+        color: AppColors.twilightPlum,
+        border: .fromLTRB(
+          top: BorderSide(width: 2, color: foregroundColor),
+          right: BorderSide(width: .25, color: foregroundColor),
+          left: BorderSide(width: .25, color: foregroundColor),
+          bottom: BorderSide(width: .25, color: foregroundColor),
+        ),
         borderRadius: BorderRadius.circular(14),
-        boxShadow: kElevationToShadow[1],
       ),
       child: Column(
         crossAxisAlignment: .start,
@@ -50,20 +55,19 @@ class CategoryCard extends StatelessWidget {
               ),
               Text(
                 title,
-                style: TextTheme.of(
-                  context,
-                ).labelLarge?.copyWith(fontWeight: .bold),
+                style: TextTheme.of(context).labelLarge
+                    ?.copyWith(fontWeight: .bold),
               ),
             ],
           ),
           Text.rich(
             style: TextTheme.of(context).bodyMedium,
             TextSpan(
-              text: hideAmmounts ? '****' : '\$ $spent',
+              text: hideAmounts ? '****' : '\$ $spent',
               style: TextStyle(fontWeight: .bold),
               children: [
                 TextSpan(
-                  text: hideAmmounts ? '' : ' / \$ $budget',
+                  text: hideAmounts ? '' : ' / \$ $budget',
                   style: TextStyle(fontWeight: .normal),
                 ),
               ],
@@ -74,7 +78,7 @@ class CategoryCard extends StatelessWidget {
             color: AppColors.mintSpark,
             borderRadius: BorderRadius.circular(12),
             minHeight: 10,
-            backgroundColor: AppColors.chipTint,
+            backgroundColor: AppColors.chipCloudTint,
           ),
         ],
       ),

@@ -5,7 +5,7 @@ import '../../../ui/controllers/user_controller.dart';
 import '../../theme/app_colors.dart';
 
 class TransactionListTile extends StatelessWidget {
-  final Color slateColor = AppColors.mutedPlum;
+  final Color slateColor = AppColors.mutedCloud;
   final Transaction transaction;
   final VoidCallback? onDelete;
   final VoidCallback? onEdit;
@@ -28,16 +28,16 @@ class TransactionListTile extends StatelessWidget {
         : (isIncome ? AppColors.mintSpark : AppColors.peachyCoral);
 
     return ListTile(
-      tileColor: AppColors.pureWhite,
+      tileColor: AppColors.twilightPlum,
       shape: RoundedRectangleBorder(
-        side: const BorderSide(color: AppColors.borderPlum),
+        side: const BorderSide(color: AppColors.borderCloud),
         borderRadius: .circular(12),
       ),
       leading: Container(
         width: 40,
         height: 40,
         decoration: BoxDecoration(
-          color: badgeColor.withValues(alpha: 0.35),
+          color: badgeColor.withValues(alpha: 0.3),
           borderRadius: .circular(12),
         ),
         alignment: .center,
@@ -50,7 +50,10 @@ class TransactionListTile extends StatelessWidget {
           style: const TextStyle(fontSize: 20),
         ),
       ),
-      title: Text(transaction.label),
+      title: Text(
+        transaction.label,
+        style: const TextStyle(color: AppColors.cottonCloud),
+      ),
       subtitle: Text(
         transaction.category.isEmpty ? 'Sin categoría' : transaction.category,
         style: TextStyle(color: slateColor),
@@ -62,12 +65,12 @@ class TransactionListTile extends StatelessWidget {
             transaction.value.abs().toString(),
             style: TextTheme.of(context).bodyMedium?.copyWith(
               fontWeight: .bold,
-              color: AppColors.midnightPlum,
+              color: AppColors.cottonCloud,
             ),
           ),
           IconButton(
             onPressed: onEdit,
-            icon: const Icon(Icons.edit, color: AppColors.mutedPlum),
+            icon: const Icon(Icons.edit, color: AppColors.mutedCloud),
           ),
           IconButton(
             onPressed: onDelete,

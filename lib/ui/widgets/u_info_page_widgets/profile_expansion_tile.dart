@@ -33,8 +33,10 @@ class ProfileExpansionTile extends CustomExpansionTile {
       context,
     ).labelMedium?.copyWith(color: super.slateColor, fontWeight: .bold);
     InputDecoration fieldDecoration = InputDecoration(
+      filled: true,
+      fillColor: AppColors.raisedPlum,
       enabledBorder: OutlineInputBorder(
-        borderSide: const BorderSide(color: AppColors.borderPlum),
+        borderSide: const BorderSide(color: AppColors.borderCloud),
         borderRadius: .circular(12),
       ),
       focusedBorder: OutlineInputBorder(

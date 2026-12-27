@@ -17,7 +17,7 @@ class UserInsightPage extends StatelessWidget {
     return CustomScrollView(
       slivers: [
         SliverAppBar(
-          backgroundColor: AppColors.cottonCloud,
+          backgroundColor: AppColors.midnightPlum,
           collapsedHeight: 120,
           flexibleSpace: Container(
             margin: .all(15),
@@ -27,13 +27,13 @@ class UserInsightPage extends StatelessWidget {
                 text: 'INSIGHTS\n',
                 style: TextTheme.of(
                   context,
-                ).labelLarge?.copyWith(color: AppColors.mutedPlum),
+                ).labelLarge?.copyWith(color: AppColors.mutedCloud),
                 children: [
                   TextSpan(
                     text: 'Análisis',
                     style: TextTheme.of(context).headlineLarge?.copyWith(
                       fontWeight: .bold,
-                      color: AppColors.midnightPlum,
+                      color: AppColors.cottonCloud,
                     ),
                   ),
                 ],
@@ -60,9 +60,9 @@ class UserInsightPage extends StatelessWidget {
               return SliverToBoxAdapter(
                 child: Container(
                   decoration: BoxDecoration(
-                    color: AppColors.pureWhite,
+                    color: AppColors.twilightPlum,
                     borderRadius: BorderRadius.circular(12),
-                    boxShadow: kElevationToShadow[1],
+                    border: Border.all(color: AppColors.borderCloud),
                   ),
                   margin: const EdgeInsets.all(15),
                   height: MediaQuery.sizeOf(context).height / 4,
@@ -85,7 +85,7 @@ class UserInsightPage extends StatelessWidget {
                         'Registra gastos para ver tus análisis',
                         style: TextTheme.of(
                           context,
-                        ).labelLarge?.copyWith(color: AppColors.mutedPlum),
+                        ).labelLarge?.copyWith(color: AppColors.mutedCloud),
                       ),
                     ],
                   ),

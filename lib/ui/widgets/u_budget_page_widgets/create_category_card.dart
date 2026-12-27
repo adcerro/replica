@@ -18,14 +18,14 @@ class CreateCategoryCard extends StatefulWidget {
 }
 
 class _CreateCategoryCardState extends State<CreateCategoryCard> {
-  final Color slateColor = AppColors.mutedPlum;
+  final Color slateColor = AppColors.mutedCloud;
   String selectedIcon = '💳';
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _budgetController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     final enabledBorder = OutlineInputBorder(
-      borderSide: const BorderSide(color: AppColors.borderPlum),
+      borderSide: const BorderSide(color: AppColors.borderCloud),
       borderRadius: BorderRadius.circular(12),
     );
     final focusedBorder = OutlineInputBorder(
@@ -36,9 +36,9 @@ class _CreateCategoryCardState extends State<CreateCategoryCard> {
       margin: .symmetric(horizontal: 15),
       padding: .all(15),
       decoration: BoxDecoration(
-        color: AppColors.pureWhite,
+        color: AppColors.twilightPlum,
         borderRadius: .circular(14),
-        boxShadow: kElevationToShadow[1],
+        border: Border.all(color: AppColors.borderCloud),
       ),
       child: Column(
         spacing: 10,
@@ -61,7 +61,7 @@ class _CreateCategoryCardState extends State<CreateCategoryCard> {
                 ),
                 onPressed: () {
                   showModalBottomSheet(
-                    backgroundColor: AppColors.cottonCloud,
+                    backgroundColor: AppColors.twilightPlum,
                     showDragHandle: true,
                     context: context,
                     builder: (context) {
@@ -111,8 +111,8 @@ class _CreateCategoryCardState extends State<CreateCategoryCard> {
                     enabledBorder: enabledBorder,
                     focusedBorder: focusedBorder,
                     filled: true,
-                    fillColor: AppColors.surfaceTint,
-                    focusColor: AppColors.pureWhite,
+                    fillColor: AppColors.raisedPlum,
+                    focusColor: AppColors.raisedPlum,
                   ),
                 ),
               ),
@@ -128,8 +128,8 @@ class _CreateCategoryCardState extends State<CreateCategoryCard> {
               enabledBorder: enabledBorder,
               focusedBorder: focusedBorder,
               filled: true,
-              fillColor: AppColors.surfaceTint,
-              focusColor: AppColors.pureWhite,
+              fillColor: AppColors.raisedPlum,
+              focusColor: AppColors.raisedPlum,
             ),
           ),
           Row(

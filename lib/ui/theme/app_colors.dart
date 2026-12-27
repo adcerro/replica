@@ -1,15 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Brand color tokens for Intranquilo.
+/// Brand color tokens for Intranquilo (dark-mode first).
 abstract final class AppColors {
-  // Core brand & neutrals
-  /// Primary ink, navigation headers, dark-mode canvas, icon base.
+  // Core brand & dark-mode surfaces
+  /// Primary dark-mode canvas, icon base, and dark ink on bright fills.
   static const Color midnightPlum = Color(0xFF251C3D);
 
-  /// Elevated dark-mode cards, bottom sheets, icon background glow.
+  /// Elevated dark-mode cards, bottom sheets, nav bar, and icon glow.
   static const Color twilightPlum = Color(0xFF332754);
 
-  /// Soft light-mode background canvas and dark-mode primary text.
+  /// Soft elevated surface for inputs, chips, and nested controls in dark mode.
+  static const Color raisedPlum = Color(0xFF3E3066);
+
+  /// Dark-mode primary text (and soft light-mode canvas).
   static const Color cottonCloud = Color(0xFFFAF7FC);
 
   // Expressive accents
@@ -27,6 +30,15 @@ abstract final class AppColors {
 
   // Supporting plum-tinted neutrals & gradient stops
   static const Color plumGlow = Color(0xFF7C63C1);
+  static const Color mutedCloud = Color(0xB3FAF7FC);
+  static const Color softCloudTint = Color(0x14FAF7FC);
+  static const Color chipCloudTint = Color(0x24FAF7FC);
+  static const Color borderCloud = Color(0x1FFAF7FC);
+  static const Color dividerCloud = Color(0x1AFAF7FC);
+  static const Color shadowDark = Color(0x52120D21);
+  static const Color deepCanvas = Color(0xFF1B142E);
+
+  // Light-mode supporting neutrals (retained for AppTheme.light)
   static const Color pureWhite = Color(0xFFFFFFFF);
   static const Color mutedPlum = Color(0x96251C3D);
   static const Color surfaceTint = Color(0x0D251C3D);

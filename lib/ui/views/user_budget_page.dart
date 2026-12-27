@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:loggy/loggy.dart';
+
 import '../../../domain/entities/user.dart';
 import '../../../ui/controllers/transaction_controller.dart';
 import '../../../ui/controllers/user_controller.dart';
@@ -30,7 +31,7 @@ class _UserBudgetPageState extends State<UserBudgetPage> {
     return CustomScrollView(
       slivers: [
         SliverAppBar(
-          backgroundColor: AppColors.cottonCloud,
+          backgroundColor: AppColors.midnightPlum,
           collapsedHeight: 120,
           flexibleSpace: Container(
             margin: .all(15),
@@ -38,15 +39,14 @@ class _UserBudgetPageState extends State<UserBudgetPage> {
             child: RichText(
               text: TextSpan(
                 text: 'CONTROL\n',
-                style: TextTheme.of(
-                  context,
-                ).labelLarge?.copyWith(color: AppColors.mutedPlum),
+                style: TextTheme.of(context).labelLarge
+                    ?.copyWith(color: AppColors.mutedCloud),
                 children: [
                   TextSpan(
                     text: 'Presupuesto',
                     style: TextTheme.of(context).headlineLarge?.copyWith(
                       fontWeight: .bold,
-                      color: AppColors.midnightPlum,
+                      color: AppColors.cottonCloud,
                     ),
                   ),
                 ],
@@ -113,18 +113,15 @@ class _UserBudgetPageState extends State<UserBudgetPage> {
                 ),
                 Text(
                   'BOLSILLOS',
-                  style: TextTheme.of(
-                    context,
-                  ).labelLarge?.copyWith(color: AppColors.mutedPlum),
+                  style: TextTheme.of(context).labelLarge
+                      ?.copyWith(color: AppColors.mutedCloud),
                 ),
                 const Spacer(),
                 !createCategory
                     ? TextButton(
                         style: TextButton.styleFrom(
                           foregroundColor: AppColors.midnightPlum,
-                          backgroundColor: AppColors.blushBerry.withValues(
-                            alpha: 0.2,
-                          ),
+                          backgroundColor: AppColors.blushBerry,
                           shape: RoundedRectangleBorder(
                             borderRadius: .circular(10),
                           ),
@@ -191,7 +188,7 @@ class _UserBudgetPageState extends State<UserBudgetPage> {
               title: categoryName,
               spent: 0,
               budget: categoryInfo?.budget ?? 0,
-              hideAmmounts: false,
+              hideAmounts: false,
             );
           },
         ),

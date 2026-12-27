@@ -77,7 +77,7 @@ class _UserTransactionPageState extends State<UserTransactionPage> {
     return CustomScrollView(
       slivers: [
         SliverAppBar(
-          backgroundColor: AppColors.cottonCloud,
+          backgroundColor: AppColors.midnightPlum,
           collapsedHeight: 120,
           flexibleSpace: Container(
             margin: .all(15),
@@ -89,14 +89,14 @@ class _UserTransactionPageState extends State<UserTransactionPage> {
                   text: TextSpan(
                     text: 'REGISTRO\n',
                     style: TextTheme.of(context).labelLarge?.copyWith(
-                      color: AppColors.mutedPlum,
+                      color: AppColors.mutedCloud,
                     ),
                     children: [
                       TextSpan(
                         text: 'Movimientos',
                         style: TextTheme.of(context).headlineLarge?.copyWith(
                           fontWeight: .bold,
-                          color: AppColors.midnightPlum,
+                          color: AppColors.cottonCloud,
                         ),
                       ),
                     ],
@@ -164,15 +164,20 @@ class _UserTransactionPageState extends State<UserTransactionPage> {
                           Text(
                             '${entry.key.day}/${entry.key.month}/${entry.key.year}',
                             style: TextTheme.of(context).labelMedium?.copyWith(
-                              color: AppColors.mutedPlum,
+                              color: AppColors.mutedCloud,
                               fontWeight: .bold,
                             ),
                           ),
-                          const Expanded(child: Divider(thickness: 0.5)),
+                          const Expanded(
+                            child: Divider(
+                              thickness: 0.75,
+                              color: AppColors.dividerCloud,
+                            ),
+                          ),
                           Text(
                             '\$ ${totalForDate.abs()}',
                             style: TextTheme.of(context).labelMedium?.copyWith(
-                              color: AppColors.midnightPlum,
+                              color: AppColors.cottonCloud,
                               fontWeight: .bold,
                             ),
                           ),

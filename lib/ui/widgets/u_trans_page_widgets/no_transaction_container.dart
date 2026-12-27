@@ -3,16 +3,16 @@ import '../../theme/app_colors.dart';
 
 class NoTransactionContainer extends StatelessWidget {
   final VoidCallback? onCreate;
-  final Color slateColor = AppColors.mutedPlum;
+  final Color slateColor = AppColors.mutedCloud;
   const NoTransactionContainer({super.key, this.onCreate});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.pureWhite,
+        color: AppColors.twilightPlum,
         borderRadius: BorderRadius.circular(12),
-        boxShadow: kElevationToShadow[1],
+        border: Border.all(color: AppColors.borderCloud),
       ),
       margin: const EdgeInsets.all(15),
       height: MediaQuery.sizeOf(context).height / 4,

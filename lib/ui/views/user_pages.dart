@@ -18,7 +18,7 @@ class _UserPagesState extends State<UserPages> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.cottonCloud,
+      backgroundColor: AppColors.midnightPlum,
       body: switch (_selectedIndex) {
         0 => const UserMainPage(),
         1 => const UserTransactionPage(),
@@ -28,22 +28,26 @@ class _UserPagesState extends State<UserPages> {
         _ => const UserMainPage(),
       },
       bottomNavigationBar: NavigationBar(
-        shadowColor: AppColors.shadowPlum,
-        backgroundColor: AppColors.cottonCloud.withValues(alpha: 0.96),
+        shadowColor: AppColors.shadowDark,
+        backgroundColor: AppColors.twilightPlum,
         indicatorColor: AppColors.blushBerry,
         indicatorShape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(12),
         ),
-        labelTextStyle: WidgetStatePropertyAll(
-          TextTheme.of(context).labelSmall?.copyWith(
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => TextTheme.of(context).labelSmall?.copyWith(
             fontSize: MediaQuery.sizeOf(context).width < 500 ? 9 : 12,
-            color: AppColors.midnightPlum,
-            fontWeight: FontWeight.w600,
+            color: states.contains(WidgetState.selected)
+                ? AppColors.cottonCloud
+                : AppColors.mutedCloud,
+            fontWeight: states.contains(WidgetState.selected)
+                ? FontWeight.w700
+                : FontWeight.w500,
           ),
         ),
         destinations: const [
           NavigationDestination(
-            icon: FaIcon(FontAwesomeIcons.house, color: AppColors.mutedPlum),
+            icon: FaIcon(FontAwesomeIcons.house, color: AppColors.mutedCloud),
             selectedIcon: FaIcon(
               FontAwesomeIcons.house,
               color: AppColors.midnightPlum,
@@ -51,7 +55,7 @@ class _UserPagesState extends State<UserPages> {
             label: 'Inicio',
           ),
           NavigationDestination(
-            icon: FaIcon(FontAwesomeIcons.list, color: AppColors.mutedPlum),
+            icon: FaIcon(FontAwesomeIcons.list, color: AppColors.mutedCloud),
             selectedIcon: FaIcon(
               FontAwesomeIcons.list,
               color: AppColors.midnightPlum,
@@ -61,7 +65,7 @@ class _UserPagesState extends State<UserPages> {
           NavigationDestination(
             icon: FaIcon(
               FontAwesomeIcons.moneyBills,
-              color: AppColors.mutedPlum,
+              color: AppColors.mutedCloud,
             ),
             selectedIcon: FaIcon(
               FontAwesomeIcons.moneyBills,
@@ -70,7 +74,7 @@ class _UserPagesState extends State<UserPages> {
             label: 'Presupuesto',
           ),
           NavigationDestination(
-            icon: Icon(Icons.signal_cellular_alt, color: AppColors.mutedPlum),
+            icon: Icon(Icons.signal_cellular_alt, color: AppColors.mutedCloud),
             selectedIcon: Icon(
               Icons.signal_cellular_alt,
               color: AppColors.midnightPlum,
@@ -78,7 +82,7 @@ class _UserPagesState extends State<UserPages> {
             label: 'Análisis',
           ),
           NavigationDestination(
-            icon: Icon(Icons.person, color: AppColors.mutedPlum),
+            icon: Icon(Icons.person, color: AppColors.mutedCloud),
             selectedIcon: Icon(Icons.person, color: AppColors.midnightPlum),
             label: 'Perfil',
           ),
