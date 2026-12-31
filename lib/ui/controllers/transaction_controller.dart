@@ -1,3 +1,8 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:get/get.dart';
 import 'package:loggy/loggy.dart';
 
@@ -82,5 +87,40 @@ class TransactionController extends GetxController {
   Future<void> deleteAllUserTransactions({required String userEmail}) async {
     await _transactionUseCase.deleteAllUserTransactions(userEmail: userEmail);
     logInfo('Emptied transaction list for $userEmail');
+  }
+
+  Future<Uint8List> exportUserTransactions({required String userEmail}) async {
+    List<Transaction>? transList = await getUserTransactions(
+      userEmail: userEmail,
+    );
+    BytesBuilder bytesBuilder = BytesBuilder();
+    if (transList != null) {
+      for (Transaction element in transList) {
+        bytesBuilder.add(utf8.encode("${element.exportBasic()}\n"));
+      }
+    }
+    return bytesBuilder.toBytes();
+  }
+
+  Future<void> importUserTransactions({
+    required String userEmail,
+    required PlatformFile platformFile,
+  }) async {
+    Uint8List encoded = await platformFile.readAsBytes();
+    List<String> transData = utf8.decode(encoded).split("\n");
+    transData.removeLast();
+    for (String element in transData) {
+      List splitData = element.split(",");
+      logInfo(element);
+      addTransaction(
+        transaction: Transaction(
+          userEmail: userEmail,
+          dateTime: DateTime.parse(splitData[0]),
+          label: splitData[1],
+          value: double.parse(splitData[2]),
+          category: splitData[3],
+        ),
+      );
+    }
   }
 }

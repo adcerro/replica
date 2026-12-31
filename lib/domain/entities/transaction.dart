@@ -42,4 +42,8 @@ class Transaction implements Comparable<Transaction> {
 
   @override
   int get hashCode => dateTime.hashCode ^ userEmail.hashCode;
+
+  String exportBasic() {
+    return "$dateTime,$label,$value,$category";
+  }
 }
