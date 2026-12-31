@@ -28,11 +28,13 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
       TextEditingController();
   final TextEditingController categoryTextController = TextEditingController();
   void registerTransaction({bool isExpense = true}) {
-    double? ammount = double.tryParse(
+    double? amount = double.tryParse(
       transactionTextController.text.split(' ').last,
     );
-    String label = transactionTextController.text.split(' ').first;
-    if (ammount == null || label.isEmpty) {
+    String label = transactionTextController.text
+        .replaceFirst(amount.toString(), "")
+        .trim();
+    if (amount == null || label.isEmpty) {
       logError('Cannot parse transaction label/value');
       transactionTextController.text = 'Formato incorrecto';
       return;
@@ -41,7 +43,7 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
       Transaction(
         label: label,
         userEmail: _userController.getLoggedUser()!.email,
-        value: isExpense ? ammount * -1 : ammount.abs(),
+        value: isExpense ? amount * -1 : amount.abs(),
         dateTime: pickedDate ?? (widget.baseTransaction?.dateTime ?? today),
         category:
             widget.baseTransaction?.category ?? categoryTextController.text,
@@ -62,6 +64,9 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
       borderRadius: BorderRadius.circular(12),
     );
     bool isEdit = widget.baseTransaction != null;
+    if (isEdit) {
+      transactionTextController.text = widget.baseTransaction!.label;
+    }
     return Container(
       padding: const EdgeInsets.all(10),
       color: AppColors.twilightPlum,
@@ -108,9 +113,7 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
                   decoration: InputDecoration(
                     focusedBorder: focusedBorder,
                     enabledBorder: enabledBorder,
-                    hintText: isEdit
-                        ? '${widget.baseTransaction!.label} ${widget.baseTransaction!.value.abs()}'
-                        : 'ej. Café 8000',
+                    hintText: 'ej. Café 8000',
                     hintStyle: TextTheme.of(context).bodyMedium
                         ?.copyWith(color: slateColor),
                     filled: true,
@@ -146,14 +149,16 @@ class _TransactionModalSheetState extends State<TransactionModalSheet> {
                   side: enabledBorder.borderSide,
                 ),
               ),
-              onPressed: () async {
-                pickedDate = await showDatePicker(
-                  context: context,
-                  firstDate: DateTime(2000),
-                  lastDate: DateTime(2100),
-                );
-                setState(() {});
-              },
+              onPressed: isEdit
+                  ? null
+                  : () async {
+                      pickedDate = await showDatePicker(
+                        context: context,
+                        firstDate: DateTime(2000),
+                        lastDate: DateTime(2100),
+                      );
+                      setState(() {});
+                    },
               child: Row(
                 mainAxisAlignment: .spaceBetween,
                 children: [

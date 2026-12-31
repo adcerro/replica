@@ -79,7 +79,7 @@ class _UserBudgetPageState extends State<UserBudgetPage> {
             editMode: editBudget,
             budget: _userController.getLoggedUser()!.budget,
             spent: _transactionController
-                .getMonthTotal(month: DateTime.now().month)
+                .getMonthExpenses(month: DateTime.now().month)
                 .abs(),
             onEditClicked: () => setState(() {
               editBudget = true;

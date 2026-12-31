@@ -62,8 +62,8 @@ class _UserMainPageState extends State<UserMainPage> {
             .abs() /
         _userController.getLoggedUser()!.budget;
     double remainingBudget =
-        _userController.getLoggedUser()!.budget -
-        _transactionController.getMonthTotal(month: DateTime.now().month).abs();
+        _userController.getLoggedUser()!.budget +
+        _transactionController.getMonthTotal(month: DateTime.now().month);
 
     String statusMessage = 'Vas bien';
     if (spentFraction >= 0.5 && spentFraction < 0.7) {

@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:loggy/loggy.dart';
+
 import '../../../domain/entities/transaction.dart';
 import '../../../domain/repositories/i_transaction_repository.dart';
 
@@ -21,7 +22,13 @@ class TransactionController extends GetxController {
 
   double getMonthTotal({int month = 1}) {
     return currentUserTransactions
-        .where((transation) => transation.dateTime.month == month)
+        .where((trans) => trans.dateTime.month == month)
+        .fold(0, (total, transaction) => total += transaction.value);
+  }
+
+  double getMonthExpenses({int month = 1}) {
+    return currentUserTransactions
+        .where((trans) => trans.dateTime.month == month && trans.value < 0)
         .fold(0, (total, transaction) => total += transaction.value);
   }
 
