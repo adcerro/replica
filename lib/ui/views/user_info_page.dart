@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:intranquilo/ui/controllers/transaction_controller.dart';
+import 'package:intranquilo/ui/widgets/confirm_dialog.dart';
 import 'package:loggy/loggy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
@@ -130,30 +131,19 @@ class _UserInfoPageState extends State<UserInfoPage> {
             onDelete: () {
               showDialog(
                 context: context,
-                builder: ((context) => Dialog(
-                  child: Padding(
-                    padding: .all(10),
-                    child: Column(
-                      mainAxisAlignment: .center,
-                      mainAxisSize: .min,
-                      spacing: 10,
-                      children: [
-                        const Text(
-                          "Está seguro de que quiere eliminar todos sus datos?",
-                        ),
-                        Row(
-                          mainAxisAlignment: .spaceAround,
-                          children: [
-                            TextButton(child: Text("Si"), onPressed: () {}),
-                            TextButton(
-                              child: Text("No"),
-                              onPressed: () => Get.back(),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
+                builder: ((context) => ConfirmDialog(
+                  title: "¿Está seguro que desea eliminar todos sus datos?",
+                  subtitle: "Al terminar volverá a la página de registro",
+                  onAccept: () async {
+                    logInfo("deleting all user data");
+                    await _transactionController.deleteAllUserTransactions(
+                      userEmail: _userController.getLoggedUser()!.email,
+                    );
+                    await _userController.deleteUser(
+                      email: _userController.getLoggedUser()!.email,
+                    );
+                    Get.offAllNamed('/start', arguments: {"register": true});
+                  },
                 )),
               );
             },
@@ -171,8 +161,11 @@ class _UserInfoPageState extends State<UserInfoPage> {
                 foregroundColor: AppColors.midnightPlum,
                 shape: RoundedRectangleBorder(borderRadius: .circular(12)),
               ),
-
-              onPressed: () {},
+              onPressed: () async {
+                _userController.logOut();
+                _transactionController.logOut();
+                Get.offAllNamed('/start', arguments: {"register": false});
+              },
               child: Text('Cerrar Sesión'),
             ),
           ),

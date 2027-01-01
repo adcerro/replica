@@ -123,4 +123,8 @@ class TransactionController extends GetxController {
       );
     }
   }
+
+  void logOut() {
+    currentUserTransactions.clear();
+  }
 }
